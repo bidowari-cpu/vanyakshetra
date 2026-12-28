@@ -1,959 +1,1255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vanyakshetra-Where Nature Inspires Excellence</title>
-    <!-- Premium Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for UI Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --forest-dark: #002e1b;
-            --forest-light: #004d2e;
-            --gold: #b38f43;
-            --gold-light: #d4af37;
-            --cream-bg: #faf8f2;
-            --white: #ffffff;
-            --text-dark: #222222;
-            --text-light: #555555;
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--white);
-            color: var(--text-dark);
-            overflow-x: hidden;
-            line-height: 1.5;
-        }
-
-        /* --- TOP UTILITY BAR --- */
-        .utility-bar {
-            background-color: var(--white);
-            border-bottom: 1px solid #eeeeee;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 8%;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .utility-links {
-            display: flex;
-            gap: 25px;
-        }
-
-        .utility-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .utility-links a:hover {
-            color: var(--gold);
-        }
-
-        .utility-links i {
-            color: var(--gold);
-            margin-right: 5px;
-        }
-
-        .utility-socials {
-            display: flex;
-            gap: 15px;
-        }
-
-        .utility-socials a {
-            color: var(--text-dark);
-            background: #f0f0f0;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 0.7rem;
-            transition: var(--transition);
-        }
-
-        .utility-socials a:hover {
-            background: var(--forest-dark);
-            color: var(--white);
-        }
-
-        /* --- NAVIGATION MANIFEST --- */
-        header {
-            background: var(--white);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 8%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
-
-        .brand-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .vector-logo-leaf {
-            width: 50px;
-            height: 50px;
-            background: radial-gradient(circle, var(--gold) 20%, var(--forest-dark) 60%);
-            border-radius: 50% 0 50% 50%;
-            transform: rotate(-45deg);
-        }
-
-        .brand-text h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 1.6rem;
-            color: var(--forest-dark);
-            letter-spacing: 1px;
-            line-height: 1.1;
-        }
-
-        .brand-text p {
-            font-size: 0.55rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-        }
-
-        nav ul li a {
-            text-decoration: none;
-            color: var(--forest-dark);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            padding: 8px 0;
-            position: relative;
-        }
-
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--gold);
-            transition: var(--transition);
-        }
-
-        nav ul li a:hover::after, nav ul li a.active::after {
-            width: 100%;
-        }
-
-        /* --- HERO BANNER (INTEGRATED WITH BACKGROUND.PNG) --- */
-        .hero-section {
-            position: relative;
-            /* Smoothly darkens the left 50% of background.png so text remains highly readable */
-            background: linear-gradient(to right, rgba(0, 46, 27, 0.85) 0%, rgba(0, 46, 27, 0.4) 50%, rgba(0, 46, 27, 0) 100%), 
-                        url('background.png') no-repeat center center;
-            background-size: cover;
-            padding: 100px 8% 140px;
-            display: flex;
-            align-items: center;
-            min-height: 650px;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 55%;
-            z-index: 2;
-            color: var(--white);
-        }
-
-        .hero-tagline {
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 3px;
-            color: var(--gold-light);
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        .hero-title {
-            font-family: 'Cinzel', serif;
-            font-size: 3.2rem;
-            color: var(--white);
-            line-height: 1.2;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
-        }
-
-        .hero-title span {
-            color: var(--gold-light);
-        }
-
-        .hero-description {
-            font-size: 0.95rem;
-            color: #e0ece6;
-            margin-bottom: 35px;
-            max-width: 90%;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        .btn-dark {
-            background-color: var(--gold);
-            color: var(--white);
-            border: 2px solid var(--gold);
-        }
-
-        .btn-dark:hover {
-            background-color: var(--white);
-            color: var(--forest-dark);
-            border-color: var(--white);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--gold-light);
-            color: var(--white);
-            border-color: var(--gold-light);
-        }
-
-        /* --- FEATURE BELT BAR --- */
-        .feature-belt {
-            background: linear-gradient(to right, var(--forest-dark), var(--forest-light));
-            padding: 30px 8%;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 4px solid var(--gold);
-        }
-
-        .belt-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-            flex: 1;
-            position: relative;
-        }
-
-        .belt-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 15%;
-            height: 70%;
-            width: 1px;
-            background-color: rgba(212, 175, 55, 0.3);
-        }
-
-        .belt-item i {
-            font-size: 1.8rem;
-            color: var(--gold-light);
-            margin-bottom: 12px;
-        }
-
-        .belt-item span {
-            font-family: 'Cinzel', serif;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            max-width: 80%;
-        }
-
-        /* --- GENERAL SECTION CONTAINERS --- */
-        .section-container {
-            padding: 80px 8%;
-        }
-
-        .section-title-block {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title-block h2 {
-            font-family: 'Cinzel', serif;
-            font-size: 2.2rem;
-            color: var(--forest-dark);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .section-title-block p {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-top: 8px;
-        }
-
-        .section-title-block::after {
-            content: '♦';
-            display: block;
-            color: var(--gold);
-            font-size: 0.8rem;
-            margin-top: 8px;
-        }
-
-        /* --- ABOUT SECTION SHAPE --- */
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-graphic-identity {
-            text-align: center;
-            background-color: var(--cream-bg);
-            padding: 40px;
-            border-radius: 8px;
-            border: 1px dashed var(--gold);
-        }
-
-        .about-graphic-identity .logo-big {
-            font-size: 5rem;
-            color: var(--forest-dark);
-            margin-bottom: 15px;
-        }
-
-        .about-graphic-identity p {
-            font-family: 'Cinzel', serif;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--text-dark);
-        }
-
-        .about-text-content p {
-            font-size: 0.95rem;
-            color: var(--text-light);
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
-
-        /* --- INTEGRATED VIDEO TOUR PORTAL --- */
-        .campus-tour-section {
-            background-color: var(--cream-bg);
-        }
-
-        .campus-tour-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0, 46, 27, 0.15);
-            overflow: hidden;
-            border: 4px solid var(--gold);
-            background: #000;
-        }
-
-        .video-player-wrapper {
-            position: relative;
-            padding-bottom: 56.25%; /* Perfect 16:9 Cinema Aspect Ratio */
-            height: 0;
-        }
-
-        .video-player-wrapper iframe, 
-        .thumbnail-card-trigger {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .thumbnail-card-trigger {
-            background: linear-gradient(rgba(0,46,27,0.1), rgba(0,46,27,0.3)), 
-                        url('campus tour video.png') no-repeat center center;
-            background-size: cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .thumbnail-card-trigger:hover {
-            filter: brightness(0.95);
-        }
-
-        /* Custom Dynamic Play Button Graphic UI */
-        .play-btn-circle {
-            width: 85px;
-            height: 85px;
-            background: radial-gradient(circle, #ffffff 30%, #f4f4f4 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 30px rgba(214, 175, 55, 0.8), 0 4px 15px rgba(0,0,0,0.3);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-        }
-
-        .play-triangle {
-            width: 0;
-            height: 0;
-            border-top: 16px solid transparent;
-            border-bottom: 16px solid transparent;
-            border-left: 26px solid var(--forest-dark);
-            margin-left: 6px;
-        }
-
-        .thumbnail-card-trigger:hover .play-btn-circle {
-            transform: scale(1.12);
-            box-shadow: 0 0 40px rgba(214, 175, 55, 1), 0 6px 20px rgba(0,0,0,0.4);
-        }
-
-        /* --- WHY VANYAKSHETRA PILLARS --- */
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 20px;
-            width: 100%;
-        }
-
-        .pillar-card {
-            background: var(--white);
-            border: 1px solid #eae1cc;
-            border-radius: 6px;
-            padding: 30px 20px;
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(179,143,67,0.15);
-            border-color: var(--gold);
-        }
-
-        .pillar-icon-circle {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background-color: var(--forest-dark);
-            color: var(--gold-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            margin: 0 auto 20px;
-        }
-
-        .pillar-card h3 {
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
-            color: var(--forest-dark);
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-            line-height: 1.3;
-            min-height: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .pillar-card p {
-            font-size: 0.75rem;
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        /* --- STATISTICS BAR --- */
-        .stats-banner {
-            background-color: var(--forest-dark);
-            color: var(--white);
-            padding: 40px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 4px solid var(--gold);
-        }
-
-        .stat-box {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .stat-box i {
-            font-size: 2.2rem;
-            color: var(--gold-light);
-            opacity: 0.8;
-        }
-
-        .stat-data h4 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--white);
-            line-height: 1.1;
-        }
-
-        .stat-data p {
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #bbbbbb;
-        }
-
-        /* --- TRI-COLUMN INFORMATION PIPELINE --- */
-        .tri-column-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr 1.1fr;
-            gap: 45px;
-        }
-
-        .column-header {
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            color: var(--forest-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 25px;
-            text-align: center;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .column-header::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 42%;
-            width: 16%;
-            height: 1px;
-            background-color: var(--gold);
-        }
-
-        .news-item {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 22px;
-        }
-
-        .date-badge {
-            background-color: var(--forest-dark);
-            color: var(--white);
-            min-width: 50px;
-            height: 54px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            font-weight: 700;
-        }
-
-        .date-badge .day { font-size: 1.1rem; line-height: 1; }
-        .date-badge .month { font-size: 0.6rem; text-transform: uppercase; color: var(--gold-light); }
-
-        .news-details h5 { font-size: 0.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
-        .news-details p { font-size: 0.75rem; color: var(--text-light); line-height: 1.4; margin-bottom: 4px; }
-        .news-details a { font-size: 0.7rem; font-weight: 700; color: var(--forest-light); text-decoration: none; }
-
-        .gallery-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        .gallery-tile {
-            width: 100%;
-            height: 95px;
-            background-size: cover;
-            background-position: center;
-            border-radius: 3px;
-            transition: var(--transition);
-            filter: grayscale(15%);
-        }
-
-        .gallery-tile:hover { transform: scale(1.03); filter: grayscale(0%); }
-
-        .btn-center-wrapper { text-align: center; margin-top: 15px; }
-        .btn-sm-outline {
-            padding: 8px 20px;
-            font-size: 0.65rem;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            background: transparent;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .btn-sm-outline:hover { background: var(--gold); color: var(--white); }
-
-        /* --- DUAL CURVED ANCHOR FOOTER --- */
-        footer {
-            background: linear-gradient(145deg, #001f12 0%, #002e1b 100%);
-            color: #dddddd;
-            padding: 60px 8% 20px;
-            font-size: 0.8rem;
-            position: relative;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--gold);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr 0.8fr 1.2fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-brand h4 { font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--white); letter-spacing: 1px; margin-bottom: 4px; }
-        .footer-brand p.motto { font-size: 0.55rem; text-transform: uppercase; color: var(--gold-light); letter-spacing: 1.5px; margin-bottom: 15px; }
-        .footer-brand p.desc { font-size: 0.75rem; color: #b3c7be; line-height: 1.6; margin-bottom: 20px; }
-
-        .footer-socials { display: flex; gap: 12px; }
-        .footer-socials a {
-            color: var(--white); border: 1px solid rgba(255,255,255,0.2); width: 30px; height: 30px;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
-            text-decoration: none; transition: var(--transition);
-        }
-        .footer-socials a:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
-
-        .footer-links h4, .footer-contact h4, .footer-subscribe h4 {
-            font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--white); margin-bottom: 20px; letter-spacing: 0.5px; text-transform: uppercase;
-        }
-
-        .footer-links ul { list-style: none; }
-        .footer-links ul li { margin-bottom: 10px; }
-        .footer-links ul li a { color: #b3c7be; text-decoration: none; font-size: 0.75rem; transition: var(--transition); display: inline-block; }
-        .footer-links ul li a:hover { color: var(--gold-light); transform: translateX(4px); }
-        .footer-links ul li a::before { content: '›'; margin-right: 8px; color: var(--gold); font-size: 0.9rem; }
-
-        .footer-contact-item { display: flex; gap: 12px; margin-bottom: 15px; font-size: 0.75rem; color: #b3c7be; }
-        .footer-contact-item i { color: var(--gold-light); margin-top: 3px; }
-
-        .footer-subscribe p { font-size: 0.75rem; color: #b3c7be; margin-bottom: 15px; line-height: 1.5; }
-        .input-group { display: flex; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 4px; }
-        .input-group input { background: transparent; border: none; padding: 10px; color: var(--white); font-size: 0.75rem; width: 100%; font-family: 'Montserrat', sans-serif; }
-        .input-group input:focus { outline: none; }
-        .input-group button { background: transparent; border: none; color: var(--gold-light); padding: 0 12px; cursor: pointer; transition: var(--transition); }
-        .input-group button:hover { color: var(--white); }
-
-        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: #8fa89d; }
-
-        /* --- RESPONSIVE OPTIMIZATION LAYOUTS --- */
-        @media (max-width: 1024px) {
-            .tri-column-grid { grid-template-columns: 1fr; gap: 40px; }
-            .pillars-grid { grid-template-columns: repeat(3, 1fr); }
-            .about-layout { grid-template-columns: 1fr; }
-            .hero-content { max-width: 80%; }
-        }
-
-        @media (max-width: 768px) {
-            .utility-bar { display: none; }
-            header { flex-direction: column; gap: 15px; padding: 15px; }
-            nav ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
-            .hero-section { min-height: 480px; padding: 60px 20px; background-position: left center; text-align: center; }
-            .hero-content { max-width: 100%; }
-            .hero-title { font-size: 2.2rem; }
-            .hero-buttons { justify-content: center; }
-            .feature-belt { flex-direction: column; gap: 25px; }
-            .belt-item:not(:last-child)::after { display: none; }
-            .pillars-grid { grid-template-columns: 1fr; }
-            .stats-banner { flex-direction: column; gap: 25px; text-align: center; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .footer-bottom { flex-direction: column; gap: 10px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartQR Pro — Employee Attendance System</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .qr-box img, .qr-box canvas { margin: 0 auto; display: block; border-radius: 12px; }
+    .countdown-ring { transition: stroke-dashoffset 1s linear; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-slide { animation: fadeSlide 0.25s ease-out forwards; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .print-area { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-    <!-- UTILITY STRIP -->
-    <div class="utility-bar">
-        <div class="utility-links">
-            <a href="#"><i class="fa-solid fa-user-graduate"></i> Student Login</a>
-            <a href="#"><i class="fa-solid fa-chalkboard-user"></i> Teacher Login</a>
-            <a href="#"><i class="fa-solid fa-users-viewfinder"></i> Parent Portal</a>
+  <!-- Toast Container (Never use alert/confirm) -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Soft-Delete Reason Modal -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-slide">
+      <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-1">
+        <i data-lucide="trash-2" class="w-5 h-5 text-rose-600"></i>
+        Move Record to Recycle Bin
+      </h3>
+      <p class="text-xs text-slate-500 mb-4">This record will be soft-deleted and logged in the Audit Log. You can restore it anytime from the Recycle Bin.</p>
+      <form id="deleteForm" class="space-y-3">
+        <input type="hidden" id="deleteRecordId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Reason for deletion</label>
+          <input id="deleteReasonInput" required type="text" placeholder="e.g. Duplicate scan / Wrong entry" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
         </div>
-        <div class="utility-socials">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelDeleteBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Move to Bin</button>
         </div>
+      </form>
     </div>
+  </div>
 
-    <!-- CORE HEADER & NAVIGATION -->
-    <header>
-        <div class="brand-container">
-            <div class="vector-logo-leaf"></div>
-            <div class="brand-text">
-                <h1>VANYAKSHETRA</h1>
-                <p>Where Nature Inspires Excellence</p>
-            </div>
+  <!-- Edit Attendance Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-slide">
+      <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-1">
+        <i data-lucide="pencil" class="w-5 h-5 text-blue-600"></i>
+        Edit Attendance Record
+      </h3>
+      <p class="text-xs text-slate-500 mb-4">All edits are permanently recorded (Old → New) in the immutable Audit Log.</p>
+      <form id="editForm" class="space-y-3">
+        <input type="hidden" id="editRecordId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="editDate" required type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Time (HH:MM:SS)</label>
+            <input id="editTime" required type="time" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
         </div>
-        <nav>
-            <ul>
-                <li><a href="#" class="active">Home</a></li>
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Academics</a></li>
-                <li><a href="#">Admissions</a></li>
-                <li><a href="#">Campus Life</a></li>
-                <li><a href="#">Gallery</a></li>
-                <li><a href="#">4 Vahinis</a></li>
-                <li><a href="#">Contact Us</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- ENVIRONMENTAL BACKGROUND HERO BANNER -->
-    <section class="hero-section">
-        <div class="hero-content">
-            <p class="hero-tagline">Learn • Grow • Lead</p>
-            <h2 class="hero-title">Nurturing Minds,<br><span>Shaping Futures</span></h2>
-            <p class="hero-description">At Vanyakshetra, we blend high-caliber modern academic rigor with eco-sustainability framework metrics to empower future architectural and community pioneers.</p>
-            <div class="hero-buttons">
-                <a href="#" class="btn btn-dark">Discover Our Vision</a>
-                <a href="#" class="btn btn-outline">Admissions 2031-32</a>
-            </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Action Type</label>
+          <select id="editAction" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <option value="IN">Check In (IN)</option>
+            <option value="OUT">Check Out (OUT)</option>
+          </select>
         </div>
-    </section>
-
-    <!-- 5-PILLAR CORE HORIZON BELT -->
-    <div class="feature-belt">
-        <div class="belt-item"><i class="fa-solid fa-heart-pulse"></i><span>Nurturing Values</span></div>
-        <div class="belt-item"><i class="fa-solid fa-book-open"></i><span>Excellence In Education</span></div>
-        <div class="belt-item"><i class="fa-solid fa-tree"></i><span>Inspired By Nature</span></div>
-        <div class="belt-item"><i class="fa-solid fa-children"></i><span>Holistic Development</span></div>
-        <div class="belt-item"><i class="fa-solid fa-earth-asia"></i><span>Global Perspective</span></div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Edit Note / Reason</label>
+          <input id="editNote" required type="text" placeholder="e.g. Approved by HR" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelEditBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Changes</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- ABOUT SECTION -->
-    <section class="section-container">
-        <div class="section-title-block">
-            <h2>About Vanyakshetra</h2>
+  <!-- Double-Confirm Purge Modal -->
+  <div id="purgeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-rose-200 animate-fade-slide">
+      <h3 class="text-lg font-bold text-rose-700 flex items-center gap-2 mb-1">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        Permanent Purge Confirmation
+      </h3>
+      <p class="text-xs text-slate-600 mb-4">This action cannot be undone. Type <b>PURGE</b> below to permanently delete this record from the Recycle Bin.</p>
+      <form id="purgeForm" class="space-y-3">
+        <input type="hidden" id="purgeRecordId" />
+        <input id="purgeConfirmInput" required type="text" placeholder="Type PURGE to confirm" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-300 text-sm font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelPurgeBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Permanently Delete</button>
         </div>
-        <div class="about-layout">
-            <div class="about-graphic-identity">
-                <div class="logo-big"><i class="fa-solid fa-seedling"></i></div>
-                <p>LEARN • GROW • LEAD</p>
-            </div>
-            <div class="about-text-content">
-                <p>Vanyakshetra is more than a school—it is a vibrant ecosystem of mindful learners, visionary educators, and dedicated mentors committed to the pursuit of excellence, personal integrity, and harmony with nature. Rooted in holistic education, we nurture young minds to become compassionate leaders, critical thinkers, and responsible global citizens prepared to make meaningful contributions to the world.</p>
-                <a href="#" class="btn btn-dark" style="background-color: var(--forest-dark); border-color:var(--forest-dark); padding: 10px 24px;">Know More</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTEGRATED CAMPUS TOUR VIDEO HUB -->
-    <section class="section-container campus-tour-section">
-        <div class="section-title-block">
-            <h2>Explore The Sustainable Future (Concept Design)</h2>
-            <p>Take an immersive journey into our architectural layout and state-of-the-art facilities</p>
-        </div>
-
-        <div class="campus-tour-container">
-            <div class="video-player-wrapper" id="video-root">
-                <!-- Cover Preview Thumbnail Trigger Layout -->
-                <div class="thumbnail-card-trigger" onclick="injectCampusMedia()">
-                    <div class="play-btn-circle">
-                        <div class="play-triangle"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHY VANYAKSHETRA DECK -->
-    <section class="section-container">
-        <div class="section-title-block">
-            <h2>Why Vanyakshetra?</h2>
-        </div>
-        <div class="pillars-grid">
-            <div class="pillar-card">
-                <div class="pillar-icon-circle"><i class="fa-solid fa-users"></i></div>
-                <h3>Expert Faculty</h3>
-                <p>Experienced and dedicated educators who inspire curiosity, nurture potential, and guide students toward academic and personal excellence.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon-circle"><i class="fa-solid fa-building-columns"></i></div>
-                <h3>Modern Infrastructure</h3>
-                <p>State-of-the-art classrooms, advanced laboratories, extensive libraries, and thoughtfully designed learning spaces that foster creativity and innovation.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon-circle"><i class="fa-solid fa-child-reaching"></i></div>
-                <h3>Holistic Development</h3>
-                <p>A balanced approach that integrates academics, sports, arts, leadership, and essential life skills for the all-round growth of every student.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3>Value Based Education</h3>
-                <p>Instilling strong ethical values, integrity, empathy, responsibility, and respect to shape compassionate and principled individuals.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon-circle"><i class="fa-solid fa-leaf"></i></div>
-                <h3>Secure & Green Campus</h3>
-                <p>A secure, technology-enabled, and environmentally conscious campus designed to provide a healthy, inspiring, and sustainable learning environment.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- STATISTICS BANNER -->
-    <div class="stats-banner">
-        <div class="stat-box"><i class="fa-solid fa-users-line"></i><div class="stat-data"><h4>100+</h4><p>Vanyavirs</p></div></div>
-        <div class="stat-box"><i class="fa-solid fa-user-tie"></i><div class="stat-data"><h4>10+</h4><p>Vanyagurus</p></div></div>
-        <div class="stat-box"><i class="fa-solid fa-trophy"></i><div class="stat-data"><h4>5+</h4><p>Activities</p></div></div>
-        <div class="stat-box"><i class="fa-solid fa-face-smile"></i><div class="stat-data"><h4>98%</h4><p>Satisfaction</p></div></div>
-        <div class="stat-box"><i class="fa-solid fa-award"></i><div class="stat-data"><h4>5+</h4><p>Years Open</p></div></div>
+      </form>
     </div>
+  </div>
 
-    <!-- TRI-COLUMN MEDIA MATRIX INFO PIPELINE -->
-    <section class="section-container">
-        <div class="tri-column-grid">
-            <!-- News Panel -->
-            <div>
-                <h3 class="column-header">News & Events</h3>
-                <div class="news-item">
-                    <div class="date-badge"><span class="day">20</span><span class="month">May</span></div>
-                    <div class="news-details"><h5>Annual Sports Meet</h5><p>A spectacular showcase of athletic supremacy and speed.</p><a href="#">Read More →</a></div>
-                </div>
-                <div class="news-item">
-                    <div class="date-badge"><span class="day">08</span><span class="month">May</span></div>
-                    <div class="news-details"><h5>Science Exhibition</h5><p>Young innovators unveil functional sustainable prototype arrays.</p><a href="#">Read More →</a></div>
-                </div>
-                <div class="btn-center-wrapper"><a href="#" class="btn-sm-outline">View All News</a></div>
-            </div>
-
-            <!-- Gallery Panel -->
-            <div>
-                <h3 class="column-header">Gallery Portfolio</h3>
-                <div class="gallery-container">
-                    <div class="gallery-tile" style="background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=250&q=80')"></div>
-                    <div class="gallery-tile" style="background-image: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=250&q=80')"></div>
-                    <div class="gallery-tile" style="background-image: url('football.jpeg')"></div>
-                    <div class="gallery-tile" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=250&q=80')"></div>
-                </div>
-                <div class="btn-center-wrapper"><a href="#" class="btn-sm-outline">Open Gallery</a></div>
-            </div>
-
-            <!-- Upcoming Events Panel -->
-            <div>
-                <h3 class="column-header">Upcoming Tracks</h3>
-                <div class="news-item">
-                    <div class="date-badge"><span class="day">05</span><span class="month">Jun</span></div>
-                    <div class="news-details"><h5>World Environment Day</h5><p>Plantation initiatives across local forest reserves.</p></div>
-                </div>
-                <div class="news-item">
-                    <div class="date-badge"><span class="day">21</span><span class="month">Jun</span></div>
-                    <div class="news-details"><h5>International Yoga Day</h5><p>Comprehensive sunrise meditation and health sync assemblies.</p></div>
-                </div>
-                <div class="btn-center-wrapper"><a href="#" class="btn-sm-outline">Full Schedule</a></div>
-            </div>
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <i data-lucide="qr-code" class="w-5 h-5"></i>
         </div>
+        <div class="hidden sm:block">
+          <h1 class="text-sm font-extrabold text-slate-900 leading-tight">SmartQR Pro</h1>
+          <p class="text-[11px] text-slate-500 font-medium">Commercial Attendance</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
+        <button data-tab="kiosk" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition bg-white text-slate-900 shadow-sm">
+          <i data-lucide="monitor" class="w-3.5 h-3.5"></i><span>Entrance QR</span>
+        </button>
+        <button data-tab="mobile" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>Mobile Check-In</span>
+        </button>
+        <button data-tab="dashboard" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i><span>Dashboard</span>
+        </button>
+        <button data-tab="bin" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Recycle Bin</span>
+          <span id="binCountBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] bg-rose-100 text-rose-700 font-bold">0</span>
+        </button>
+        <button data-tab="audit" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Audit Log</span>
+        </button>
+        <button data-tab="settings" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="database-backup" class="w-3.5 h-3.5"></i><span>Backups &amp; Setup</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ======================================================= -->
+    <!-- 1. ENTRANCE QR KIOSK (DARK HIGH-CONTRAST)               -->
+    <!-- ======================================================= -->
+    <section id="view-kiosk" class="tab-view animate-fade-slide">
+      <div class="bg-slate-950 text-white rounded-3xl p-5 sm:p-8 shadow-2xl border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Rotating QR Code -->
+        <div class="lg:col-span-7 flex flex-col items-center justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/70 border border-slate-800 rounded-3xl p-6">
+          <div class="w-full flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                LIVE ENTRANCE KIOSK
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Scan to Check In / Out</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Verify with your unique 4-digit PIN or OTP after scanning</p>
+            </div>
+            <button id="fullscreenBtn" title="Toggle Fullscreen" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="my-3 flex flex-col items-center">
+            <div class="bg-white p-5 rounded-3xl shadow-2xl shadow-blue-900/40 ring-4 ring-blue-500/20">
+              <div id="qrcode" class="qr-box w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center"></div>
+            </div>
+            <div class="mt-4 flex items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-full px-4 py-1.5 text-xs">
+              <i data-lucide="shield" class="w-3.5 h-3.5 text-blue-400"></i>
+              <span class="text-slate-400">Active Token:</span>
+              <code id="activeTokenBadge" class="font-mono font-bold text-blue-300 tracking-wider">--------</code>
+            </div>
+          </div>
+
+          <div class="w-full mt-5 bg-slate-800/60 border border-slate-700/70 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="relative w-12 h-12 shrink-0">
+                <svg class="w-12 h-12" viewBox="0 0 60 60">
+                  <circle cx="30" cy="30" r="25" fill="none" stroke="#334155" stroke-width="5"></circle>
+                  <circle id="countdownRing" class="countdown-ring" cx="30" cy="30" r="25" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.08" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span id="countdownText" class="text-[11px] font-bold font-mono text-white">02:00</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">Auto-Rotating QR Security</p>
+                <p class="text-[11px] text-slate-400">30s grace period for in-progress scans</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <button id="simulateScanBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-blue-600/25 transition">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>Simulate Phone Scan
+              </button>
+              <button id="rotateNowBtn" class="px-3 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Rotate
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Digital Clock & Live Ticker -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+              <span class="uppercase font-semibold tracking-wider">Office Time</span>
+              <span id="kioskStartBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 font-medium">Start: 09:00 AM</span>
+            </div>
+            <div id="kioskClock" class="text-4xl sm:text-5xl font-extrabold font-mono tracking-tight text-white">00:00:00</div>
+            <div id="kioskDate" class="text-xs sm:text-sm text-slate-400 mt-1">Loading date...</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center">
+              <p class="text-[11px] uppercase font-semibold text-slate-400">Present</p>
+              <p id="kioskPresent" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center">
+              <p class="text-[11px] uppercase font-semibold text-slate-400">On Time</p>
+              <p id="kioskOnTime" class="text-2xl font-bold text-blue-400 mt-1">0</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center">
+              <p class="text-[11px] uppercase font-semibold text-slate-400">Late</p>
+              <p id="kioskLate" class="text-2xl font-bold text-rose-400 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex-1 flex flex-col min-h-[240px]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-amber-400"></i>
+                Live Check-In / Out Ticker
+              </h3>
+            </div>
+            <div id="liveTicker" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- PREMIUM INTEGRATED FOOTER SYSTEM -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <h4>VANYAKSHETRA</h4>
-                <p class="motto">Where Nature Inspires Excellence</p>
-                <p class="desc">Constructing future forward standard pathways seamlessly through timeless environmental frameworks.</p>
-                <div class="footer-socials">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                </div>
-            </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Academics</a></li>
-                    <li><a href="#">Admissions Hub</a></li>
-                    <li><a href="#">Campus Lifestyle</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h4>Contact Us</h4>
-                <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Vanyakshetra Campus<br>Vanyakshetra Road, Lakhimpur,<br>Assam - 787001</span></div>
-                <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>vanyakshetra@gmail.com</span></div>
-            </div>
-            <div class="footer-subscribe">
-                <h4>Stay Connected</h4>
-                <div class="input-group">
-                    <input type="email" placeholder="vanyakshetra@gmail.com">
-                    <button type="button"><i class="fa-solid fa-paper-plane"></i></button>
-                </div>
-            </div>
+    <!-- ======================================================= -->
+    <!-- 2. MOBILE CHECK-IN FLOW                                 -->
+    <!-- ======================================================= -->
+    <section id="view-mobile" class="tab-view hidden animate-fade-slide">
+      <div class="max-w-md mx-auto bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white">
+          <div class="flex items-center justify-between text-xs">
+            <span class="bg-white/20 px-2.5 py-1 rounded-full font-semibold">Mobile Verification</span>
+            <span id="mobileClock" class="font-mono font-bold bg-black/20 px-2.5 py-1 rounded-full">--:--:--</span>
+          </div>
+          <h2 class="text-xl font-bold mt-3">Employee Check-In / Out</h2>
+          <p class="text-xs text-blue-100 mt-0.5">Select ID, verify with PIN or OTP, then tap IN or OUT</p>
         </div>
-        <div class="footer-bottom">
-            <p>© 2026 Vanyakshetra. All Rights Reserved.</p>
-            <p>Designed with <i class="fa-solid fa-heart" style="color:var(--gold)"></i> in Nature</p>
-        </div>
-    </footer>
 
-    <!-- INTERACTIVE MEDIA HANDLER SCRIPT -->
-    <script>
-        function injectCampusMedia() {
-            // Replace with your real, actual YouTube Video ID string
-            const targetVideoId = 'dQw4w9WgXcQ'; 
-            const interactiveContainer = document.getElementById('video-root');
-            
-            // Swap out the thumbnail cleanly for an interactive auto-playing fluid iframe
-            interactiveContainer.innerHTML = `
-                <iframe src="https://www.youtube.com/embed/${targetVideoId}?autoplay=1&rel=0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen 
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px;">
-                </iframe>`;
+        <div class="p-6 space-y-4">
+          <!-- Step 1: Token Badge -->
+          <div id="tokenBanner" class="p-3.5 rounded-2xl border text-xs flex items-start gap-2.5 bg-emerald-50 border-emerald-200 text-emerald-800"></div>
+
+          <!-- Check-In Form -->
+          <div id="mobileFormArea" class="space-y-4">
+            <!-- Step 2: Select / Enter Employee -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">1. Select Employee (or enter ID / Mobile)</label>
+              <select id="mobileEmpSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="">-- Choose from directory --</option>
+              </select>
+              <input id="mobileIdOrPhone" type="text" placeholder="Employee ID (e.g. EMP-101) or 10-digit Mobile" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+
+            <!-- Step 3: Verify via PIN or OTP -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-slate-700">2. Verify Identity</label>
+                <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px]">
+                  <button type="button" id="authModePinBtn" class="px-2.5 py-1 rounded-md font-bold bg-white text-slate-900 shadow-sm">4-Digit PIN</button>
+                  <button type="button" id="authModeOtpBtn" class="px-2.5 py-1 rounded-md font-semibold text-slate-500">6-Digit OTP</button>
+                </div>
+              </div>
+
+              <div id="pinInputArea">
+                <input id="mobilePinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter your unique 4-digit PIN" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-mono tracking-[0.5em] focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <p class="text-[11px] text-slate-400 mt-1 text-center">Demo PINs: EMP-101 → <b>1234</b> • EMP-102 → <b>5678</b> • EMP-103 → <b>4321</b></p>
+              </div>
+
+              <div id="otpInputArea" class="hidden space-y-2">
+                <div class="flex gap-2">
+                  <input id="mobileOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono tracking-[0.35em] text-base focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                  <button type="button" id="sendOtpBtn" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Send OTP</button>
+                </div>
+                <div id="demoOtpHelper" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] text-center font-mono"></div>
+              </div>
+            </div>
+
+            <!-- Step 4: Big Action Buttons -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">3. Tap to Record Attendance</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="bigBtnIn" class="py-5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 flex flex-col items-center gap-1.5 transition active:scale-95">
+                  <i data-lucide="log-in" class="w-6 h-6"></i>
+                  <span>Check In (IN)</span>
+                </button>
+                <button type="button" id="bigBtnOut" class="py-5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-lg shadow-amber-500/20 flex flex-col items-center gap-1.5 transition active:scale-95">
+                  <i data-lucide="log-out" class="w-6 h-6"></i>
+                  <span>Check Out (OUT)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirmation Card -->
+          <div id="confirmCard" class="hidden text-center space-y-3 py-2 animate-fade-slide">
+            <div id="confirmIcon" class="w-16 h-16 mx-auto rounded-full flex items-center justify-center bg-emerald-100 text-emerald-600"></div>
+            <div>
+              <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900"></h3>
+              <p id="confirmSub" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <div id="confirmDetails" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs space-y-2"></div>
+            <button type="button" id="scanAnotherBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              Done / Next Employee
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 3. ADMIN DASHBOARD                                      -->
+    <!-- ======================================================= -->
+    <section id="view-dashboard" class="tab-view hidden animate-fade-slide space-y-5 print-area">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-[11px] font-semibold uppercase text-slate-500">Present Today</p>
+          <p id="kpiPresent" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-[11px] font-semibold uppercase text-slate-500">Late Arrivals</p>
+          <p id="kpiLate" class="text-3xl font-extrabold text-rose-600 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-[11px] font-semibold uppercase text-slate-500">Active Staff (In Now)</p>
+          <p id="kpiActive" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-[11px] font-semibold uppercase text-slate-500">Total Hours Today</p>
+          <p id="kpiTotalHours" class="text-3xl font-extrabold text-blue-600 mt-1">0.0h</p>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl w-fit">
+          <button data-report="day" class="report-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">Day-Wise</button>
+          <button data-report="week" class="report-tab px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">Week-Wise</button>
+          <button data-report="month" class="report-tab px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">Month-Wise</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="dashSearch" type="text" placeholder="Search name or ID..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs w-44 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          <input id="dashDateFilter" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          <button id="clearDateBtn" class="px-2.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs text-slate-600">All</button>
+          <button id="exportCsvBtn" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>CSV
+          </button>
+          <button id="printBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>Print
+          </button>
+          <button id="loadDemoBtn" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Load Demo Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Report Table -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead id="dashHead" class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200"></thead>
+            <tbody id="dashBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+        <div id="dashEmpty" class="hidden py-12 text-center text-slate-400 text-xs">
+          No records found. Simulate a scan or click <b>Load Demo Data</b>.
+        </div>
+      </div>
+
+      <!-- Raw Punch Log (for Edit & Soft-Delete) -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden no-print">
+        <div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Individual Punch Logs (Edit / Soft-Delete)</h3>
+          <span id="rawPunchCount" class="text-xs text-slate-400">0 entries</span>
+        </div>
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 text-[11px] uppercase text-slate-500 sticky top-0 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-2.5">Date</th>
+                <th class="px-4 py-2.5">Time</th>
+                <th class="px-4 py-2.5">Employee</th>
+                <th class="px-4 py-2.5">Action</th>
+                <th class="px-4 py-2.5">Method</th>
+                <th class="px-4 py-2.5 text-right">Controls</th>
+              </tr>
+            </thead>
+            <tbody id="rawPunchBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 4. RECYCLE BIN                                          -->
+    <!-- ======================================================= -->
+    <section id="view-bin" class="tab-view hidden animate-fade-slide">
+      <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="trash-2" class="w-5 h-5 text-rose-600"></i>
+              Soft-Delete Recycle Bin
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Deleted attendance entries remain safely stored here until restored or permanently purged.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 text-[11px] uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Date &amp; Time</th>
+                <th class="px-4 py-3">Employee</th>
+                <th class="px-4 py-3">Action</th>
+                <th class="px-4 py-3">Deleted At</th>
+                <th class="px-4 py-3">Reason</th>
+                <th class="px-4 py-3 text-right">Recovery</th>
+              </tr>
+            </thead>
+            <tbody id="binBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+        <div id="binEmpty" class="py-12 text-center text-slate-400 text-xs">
+          Recycle Bin is empty. No deleted records.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 5. IMMUTABLE AUDIT LOG                                  -->
+    <!-- ======================================================= -->
+    <section id="view-audit" class="tab-view hidden animate-fade-slide">
+      <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
+              Immutable Security Audit Log
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Read-only record of every check-in, check-out, edit, delete, restore, device mismatch, and device reset.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">READ-ONLY</span>
+        </div>
+        <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 text-[11px] uppercase text-slate-500 sticky top-0 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Timestamp</th>
+                <th class="px-4 py-3">Event</th>
+                <th class="px-4 py-3">Employee / ID</th>
+                <th class="px-4 py-3">Details (Old → New)</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 6. BACKUPS & DIRECTORY SETUP                            -->
+    <!-- ======================================================= -->
+    <section id="view-settings" class="tab-view hidden animate-fade-slide">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Settings + JSON Backup -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4 text-blue-600"></i>
+              System &amp; QR Configuration
+            </h3>
+            <form id="settingsForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Public Base URL (encoded inside QR)</label>
+                <input id="setBaseUrl" type="url" placeholder="https://attendance.vanyakshetra.in" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+                  <input id="setStartTime" type="time" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Grace (mins)</label>
+                  <input id="setGraceMins" type="number" min="0" max="120" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">QR Refresh</label>
+                  <select id="setQrMins" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                    <option value="1">1 min</option>
+                    <option value="2">2 mins</option>
+                    <option value="3">3 mins</option>
+                    <option value="5">5 mins</option>
+                  </select>
+                </div>
+              </div>
+              <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">Device Lock (One Phone Per Employee)</p>
+                  <p class="text-[11px] text-slate-500">Blocks proxy scans even if someone knows another employee's PIN.</p>
+                </div>
+                <input id="setDeviceLock" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+              </label>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                Save Configuration
+              </button>
+            </form>
+          </div>
+
+          <!-- JSON Backup & Restore -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="database-backup" class="w-4 h-4 text-emerald-600"></i>
+              One-Click Full JSON Backup &amp; Restore
+            </h3>
+            <p class="text-xs text-slate-500">Download a complete snapshot of settings, employee directory, attendance records, recycle bin, and audit logs.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="exportJsonBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>Download JSON Backup
+              </button>
+              <label class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer border border-slate-300">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>Restore JSON Backup
+                <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Employee Directory CRUD -->
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col">
+          <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
+            Employee Directory &amp; Device Locks
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">Manage unique 4-digit PINs, mobile numbers, and reset bound devices.</p>
+
+          <form id="addEmpForm" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+            <input id="newEmpId" required type="text" placeholder="ID (EMP-104)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input id="newEmpName" required type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input id="newEmpPhone" required type="tel" maxlength="10" placeholder="10-digit Mobile" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <div class="flex gap-1.5">
+              <input id="newEmpPin" required type="text" inputmode="numeric" maxlength="4" placeholder="PIN" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+              <button type="submit" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Add</button>
+            </div>
+          </form>
+
+          <div id="empDirList" class="space-y-2 overflow-y-auto max-h-[420px] pr-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // STORAGE & INITIAL STATE
+    // =========================================================
+    const STORE_KEY = 'smartqr_pro_v1';
+    const DEVICE_KEY = 'smartqr_device_uuid';
+
+    function getDeviceUUID() {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    }
+
+    const DEFAULT_STATE = {
+      settings: {
+        baseUrl: window.location.href.split('?')[0],
+        startTime: '09:00',
+        graceMins: 15,
+        qrMins: 2,
+        deviceLock: true
+      },
+      employees: [
+        { id: 'EMP-101', name: 'Aarav Sharma', phone: '9876543210', pin: '1234', boundDevice: null },
+        { id: 'EMP-102', name: 'Priya Das', phone: '9876543211', pin: '5678', boundDevice: null },
+        { id: 'EMP-103', name: 'Rohan Mehta', phone: '9876543212', pin: '4321', boundDevice: null }
+      ],
+      records: [],   // { id, empId, name, date, time, action, isLate, lateMins, method, deleted, deletedAt, deleteReason }
+      auditLog: []   // { ts, event, emp, details }
+    };
+
+    let state = loadState();
+    let activeToken = null, prevToken = null, prevTokenUntil = 0, tokenExpiresAt = 0;
+    let authMode = 'pin'; // 'pin' | 'otp'
+    let generatedOtp = null, otpTargetEmpId = null;
+    let reportMode = 'day';
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (raw && raw.settings && Array.isArray(raw.employees)) return raw;
+      } catch (_) {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function addAudit(event, emp, details) {
+      state.auditLog.unshift({
+        ts: new Date().toLocaleString('en-IN'),
+        event,
+        emp,
+        details
+      });
+      saveState();
+    }
+
+    function toast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const cls = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      }[type] || 'bg-slate-900 text-white border-slate-700';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-medium animate-fade-slide ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // Time Helpers
+    const todayStr = () => new Date().toISOString().split('T')[0];
+    const nowTimeStr = () => new Date().toTimeString().split(' ')[0];
+    const toMins = t => { if (!t) return 0; const [h, m] = t.split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+    const fmt12 = t => { if (!t) return '--:--'; const [h, m] = t.split(':').map(Number); return `${String(h % 12 || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; };
+    function getISOWeek(dStr) {
+      const d = new Date(dStr + 'T00:00:00');
+      const day = d.getDay() || 7;
+      d.setDate(d.getDate() + 4 - day);
+      const yStart = new Date(d.getFullYear(), 0, 1);
+      return `${d.getFullYear()}-W${String(Math.ceil((((d - yStart) / 86400000) + 1) / 7)).padStart(2, '0')}`;
+    }
+
+    // =========================================================
+    // QR CODE ROTATION & CLOCK
+    // =========================================================
+    function makeToken() {
+      const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const a = new Uint8Array(8);
+      crypto.getRandomValues(a);
+      return Array.from(a, n => c[n % c.length]).join('');
+    }
+
+    function rotateQR() {
+      const now = Date.now();
+      const ms = (Number(state.settings.qrMins) || 2) * 60000;
+      prevToken = activeToken;
+      prevTokenUntil = now + 30000;
+      activeToken = makeToken();
+      tokenExpiresAt = now + ms;
+
+      document.getElementById('activeTokenBadge').textContent = activeToken;
+      const box = document.getElementById('qrcode');
+      box.innerHTML = '';
+      const base = (state.settings.baseUrl || window.location.href).split('?')[0];
+      new QRCode(box, {
+        text: `${base}?mode=scan&token=${encodeURIComponent(activeToken)}`,
+        width: 220, height: 220, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H
+      });
+      validateMobileTokenBanner();
+    }
+
+    function isTokenValid(tok) {
+      if (!tok) return false;
+      const x = tok.trim().toUpperCase();
+      return x === activeToken || (prevToken && x === prevToken && Date.now() <= prevTokenUntil);
+    }
+
+    let scannedTokenOverride = null;
+    function validateMobileTokenBanner() {
+      const tok = scannedTokenOverride !== null ? scannedTokenOverride : activeToken;
+      const banner = document.getElementById('tokenBanner');
+      if (isTokenValid(tok)) {
+        banner.className = 'p-3.5 rounded-2xl border text-xs flex items-start gap-2.5 bg-emerald-50 border-emerald-200 text-emerald-800';
+        banner.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0"></i><div><p class="font-bold">Valid Live QR Token (${tok})</p><p class="opacity-80">Proceed to verify your identity below.</p></div>`;
+      } else {
+        banner.className = 'p-3.5 rounded-2xl border text-xs flex items-start gap-2.5 bg-rose-50 border-rose-200 text-rose-800';
+        banner.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i><div><p class="font-bold">Expired QR Token</p><p class="opacity-80">Please scan the active QR code at the entrance again.</p></div>`;
+      }
+      lucide.createIcons();
+    }
+
+    function startClocks() {
+      const circ = 2 * Math.PI * 25;
+      setInterval(() => {
+        const now = new Date();
+        const t = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const d = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('kioskClock').textContent = t;
+        document.getElementById('kioskDate').textContent = d;
+        document.getElementById('mobileClock').textContent = t;
+
+        const totalMs = (Number(state.settings.qrMins) || 2) * 60000;
+        let rem = tokenExpiresAt - Date.now();
+        if (rem <= 0) { rotateQR(); rem = totalMs; }
+        const s = Math.max(0, Math.ceil(rem / 1000));
+        document.getElementById('countdownText').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        document.getElementById('countdownRing').style.strokeDashoffset = circ * (1 - Math.min(1, rem / totalMs));
+      }, 1000);
+    }
+
+    // =========================================================
+    // MOBILE CHECK-IN LOGIC
+    // =========================================================
+    function findEmployee(query) {
+      const q = (query || '').trim().toLowerCase();
+      return state.employees.find(e => e.id.toLowerCase() === q || e.phone === q);
+    }
+
+    function handlePunch(action) {
+      const tok = scannedTokenOverride !== null ? scannedTokenOverride : activeToken;
+      if (!isTokenValid(tok)) { toast('QR Token expired! Rescan the entrance QR.', 'error'); return; }
+
+      const q = document.getElementById('mobileIdOrPhone').value.trim();
+      const emp = findEmployee(q);
+      if (!emp) { toast('Employee ID or Mobile Number not found.', 'error'); return; }
+
+      // Verify PIN or OTP
+      if (authMode === 'pin') {
+        const pin = document.getElementById('mobilePinInput').value.trim();
+        if (pin !== emp.pin) {
+          toast('Invalid 4-digit PIN. Please try again.', 'error');
+          return;
         }
-    </script>
+      } else {
+        const otp = document.getElementById('mobileOtpInput').value.trim();
+        if (!generatedOtp || otpTargetEmpId !== emp.id || otp !== generatedOtp) {
+          toast('Invalid or unrequested 6-digit OTP.', 'error');
+          return;
+        }
+      }
+
+      // Device Lock Check
+      const myDev = getDeviceUUID();
+      if (state.settings.deviceLock) {
+        if (emp.boundDevice && emp.boundDevice !== myDev) {
+          addAudit('DEVICE_MISMATCH', `${emp.name} (${emp.id})`, `Blocked unrecognized device ${myDev} (bound to ${emp.boundDevice})`);
+          toast('Device Lock: This account is bound to another phone. Contact Admin to reset.', 'error');
+          renderAll();
+          return;
+        }
+        if (!emp.boundDevice) emp.boundDevice = myDev;
+      }
+
+      const dStr = todayStr();
+      const tStr = nowTimeStr();
+      const lateMins = action === 'IN' ? Math.max(0, toMins(tStr) - (toMins(state.settings.startTime) + Number(state.settings.graceMins || 0))) : 0;
+
+      const rec = {
+        id: 'REC-' + Date.now(),
+        empId: emp.id,
+        name: emp.name,
+        date: dStr,
+        time: tStr,
+        action,
+        isLate: lateMins > 0,
+        lateMins,
+        method: authMode.toUpperCase(),
+        deleted: false
+      };
+      state.records.unshift(rec);
+      addAudit(action === 'IN' ? 'CHECK_IN' : 'CHECK_OUT', `${emp.name} (${emp.id})`, `${dStr} ${tStr} via ${rec.method}${rec.isLate ? ` [Late +${lateMins}m]` : ''}`);
+      generatedOtp = null; otpTargetEmpId = null;
+
+      // Show Confirmation Card
+      document.getElementById('mobileFormArea').classList.add('hidden');
+      document.getElementById('confirmCard').classList.remove('hidden');
+      const icon = document.getElementById('confirmIcon');
+      icon.className = `w-16 h-16 mx-auto rounded-full flex items-center justify-center ${rec.isLate ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'}`;
+      icon.innerHTML = `<i data-lucide="${rec.isLate ? 'clock' : 'check-circle-2'}" class="w-8 h-8"></i>`;
+      document.getElementById('confirmTitle').textContent = action === 'IN' ? 'Check-In Confirmed!' : 'Check-Out Confirmed!';
+      document.getElementById('confirmSub').textContent = rec.isLate ? `Late arrival flagged (+${lateMins} mins)` : 'Recorded on time.';
+      document.getElementById('confirmDetails').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Employee</span><span class="font-bold">${emp.name} (${emp.id})</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Date & Time</span><span class="font-mono">${dStr} • ${fmt12(tStr)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Verification</span><span class="font-bold text-indigo-600">${rec.method} Verified</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Status</span><span class="font-bold ${rec.isLate ? 'text-rose-600' : 'text-emerald-600'}">${action === 'IN' ? (rec.isLate ? `Late (+${lateMins}m)` : 'On Time') : 'Departed'}</span></div>
+      `;
+      saveState();
+      renderAll();
+      toast(`${emp.name} checked ${action}!`, 'success');
+    }
+
+    // =========================================================
+    // RENDERERS
+    // =========================================================
+    function activeRecords() { return state.records.filter(r => !r.deleted); }
+    function deletedRecords() { return state.records.filter(r => r.deleted); }
+
+    function buildDayRows() {
+      const map = {};
+      activeRecords().forEach(r => {
+        const k = `${r.empId}__${r.date}`;
+        if (!map[k]) map[k] = { empId: r.empId, name: r.name, date: r.date, inTime: null, outTime: null, isLate: false, lateMins: 0, hours: 0 };
+        if (r.action === 'IN' && (!map[k].inTime || r.time < map[k].inTime)) {
+          map[k].inTime = r.time; map[k].isLate = r.isLate; map[k].lateMins = r.lateMins || 0;
+        }
+        if (r.action === 'OUT' && (!map[k].outTime || r.time > map[k].outTime)) {
+          map[k].outTime = r.time;
+        }
+      });
+      return Object.values(map).map(d => {
+        if (d.inTime && d.outTime) {
+          const m = toMins(d.outTime) - toMins(d.inTime);
+          d.hours = m > 0 ? +(m / 60).toFixed(2) : 0;
+        }
+        return d;
+      });
+    }
+
+    function renderAll() {
+      const dayRows = buildDayRows();
+      const todayRows = dayRows.filter(d => d.date === todayStr());
+      const present = todayRows.length;
+      const late = todayRows.filter(d => d.isLate).length;
+      const activeIn = todayRows.filter(d => d.inTime && !d.outTime).length;
+      const totalHrs = todayRows.reduce((s, d) => s + d.hours, 0).toFixed(1);
+
+      document.getElementById('kioskPresent').textContent = present;
+      document.getElementById('kioskOnTime').textContent = present - late;
+      document.getElementById('kioskLate').textContent = late;
+      document.getElementById('kioskStartBadge').textContent = `Start: ${fmt12(state.settings.startTime)}`;
+      document.getElementById('kpiPresent').textContent = present;
+      document.getElementById('kpiLate').textContent = late;
+      document.getElementById('kpiActive').textContent = activeIn;
+      document.getElementById('kpiTotalHours').textContent = `${totalHrs}h`;
+
+      // Bin badge
+      const del = deletedRecords();
+      const binBadge = document.getElementById('binCountBadge');
+      binBadge.textContent = del.length;
+      binBadge.classList.toggle('hidden', del.length === 0);
+
+      // Ticker
+      const ticker = document.getElementById('liveTicker');
+      const recent = activeRecords().slice(0, 7);
+      ticker.innerHTML = recent.length ? recent.map(r => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-white truncate">${r.name}</p>
+            <p class="text-[10px] text-slate-400">${r.empId} • ${fmt12(r.time)} • ${r.method}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.isLate ? 'bg-rose-500/20 text-rose-300' : r.action === 'IN' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+            ${r.action === 'IN' ? (r.isLate ? `Late +${r.lateMins}m` : 'IN') : 'OUT'}
+          </span>
+        </div>`).join('') : `<p class="text-xs text-slate-500 text-center py-8">No scans yet today.</p>`;
+
+      // Mobile Employee Select
+      document.getElementById('mobileEmpSelect').innerHTML = `<option value="">-- Choose from directory --</option>` +
+        state.employees.map(e => `<option value="${e.id}">${e.name} (${e.id} • ${e.phone})</option>`).join('');
+
+      // Dashboard Table
+      const q = document.getElementById('dashSearch').value.trim().toLowerCase();
+      const df = document.getElementById('dashDateFilter').value;
+      const head = document.getElementById('dashHead');
+      const body = document.getElementById('dashBody');
+      let rows = [];
+
+      if (reportMode === 'day') {
+        head.innerHTML = `<tr><th class="px-4 py-3">Date</th><th class="px-4 py-3">Employee</th><th class="px-4 py-3">ID</th><th class="px-4 py-3">Arrival</th><th class="px-4 py-3">Departure</th><th class="px-4 py-3">Hours</th><th class="px-4 py-3">Status</th></tr>`;
+        rows = dayRows.filter(r => (!df || r.date === df) && (!q || r.name.toLowerCase().includes(q) || r.empId.toLowerCase().includes(q)));
+        rows.sort((a, b) => b.date.localeCompare(a.date));
+        body.innerHTML = rows.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-mono text-xs">${r.date}</td>
+            <td class="px-4 py-3 font-semibold">${r.name}</td>
+            <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.empId}</td>
+            <td class="px-4 py-3 font-mono text-xs text-emerald-700">${fmt12(r.inTime)}</td>
+            <td class="px-4 py-3 font-mono text-xs text-amber-700">${fmt12(r.outTime)}</td>
+            <td class="px-4 py-3 font-bold text-blue-700">${r.hours > 0 ? r.hours + 'h' : 'In progress'}</td>
+            <td class="px-4 py-3">${r.isLate ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700">Late +${r.lateMins}m</span>` : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">On Time</span>`}</td>
+          </tr>`).join('');
+      } else if (reportMode === 'week') {
+        head.innerHTML = `<tr><th class="px-4 py-3">Week</th><th class="px-4 py-3">Employee</th><th class="px-4 py-3">ID</th><th class="px-4 py-3">Days</th><th class="px-4 py-3">Late</th><th class="px-4 py-3">Total Hours</th></tr>`;
+        const w = {};
+        dayRows.forEach(d => {
+          const wk = getISOWeek(d.date), k = `${d.empId}__${wk}`;
+          if (!w[k]) w[k] = { wk, empId: d.empId, name: d.name, days: 0, late: 0, hrs: 0 };
+          w[k].days++; w[k].hrs += d.hours; if (d.isLate) w[k].late++;
+        });
+        rows = Object.values(w).filter(r => !q || r.name.toLowerCase().includes(q) || r.empId.toLowerCase().includes(q));
+        body.innerHTML = rows.map(r => `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-mono text-xs">${r.wk}</td><td class="px-4 py-3 font-semibold">${r.name}</td><td class="px-4 py-3 font-mono text-xs text-slate-500">${r.empId}</td><td class="px-4 py-3 font-bold">${r.days}</td><td class="px-4 py-3">${r.late}</td><td class="px-4 py-3 font-bold text-blue-700">${r.hrs.toFixed(1)}h</td></tr>`).join('');
+      } else {
+        head.innerHTML = `<tr><th class="px-4 py-3">Month</th><th class="px-4 py-3">Employee</th><th class="px-4 py-3">ID</th><th class="px-4 py-3">Days</th><th class="px-4 py-3">Late</th><th class="px-4 py-3">Total Hours</th></tr>`;
+        const m = {};
+        dayRows.forEach(d => {
+          const mo = d.date.slice(0, 7), k = `${d.empId}__${mo}`;
+          if (!m[k]) m[k] = { mo, empId: d.empId, name: d.name, days: 0, late: 0, hrs: 0 };
+          m[k].days++; m[k].hrs += d.hours; if (d.isLate) m[k].late++;
+        });
+        rows = Object.values(m).filter(r => !q || r.name.toLowerCase().includes(q) || r.empId.toLowerCase().includes(q));
+        body.innerHTML = rows.map(r => `<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-mono text-xs">${r.mo}</td><td class="px-4 py-3 font-semibold">${r.name}</td><td class="px-4 py-3 font-mono text-xs text-slate-500">${r.empId}</td><td class="px-4 py-3 font-bold">${r.days}</td><td class="px-4 py-3">${r.late}</td><td class="px-4 py-3 font-bold text-blue-700">${r.hrs.toFixed(1)}h</td></tr>`).join('');
+      }
+      document.getElementById('dashEmpty').classList.toggle('hidden', rows.length > 0);
+
+      // Raw Punch Logs
+      const raw = activeRecords();
+      document.getElementById('rawPunchCount').textContent = `${raw.length} entries`;
+      document.getElementById('rawPunchBody').innerHTML = raw.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2 font-mono">${r.date}</td>
+          <td class="px-4 py-2 font-mono">${r.time}</td>
+          <td class="px-4 py-2 font-medium">${r.name} <span class="text-slate-400">(${r.empId})</span></td>
+          <td class="px-4 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.action === 'IN' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${r.action}</span></td>
+          <td class="px-4 py-2 text-slate-500">${r.method || 'PIN'}</td>
+          <td class="px-4 py-2 text-right space-x-1">
+            <button data-edit="${r.id}" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold">Edit</button>
+            <button data-del="${r.id}" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold">Delete</button>
+          </td>
+        </tr>`).join('');
+
+      document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openEditModal(b.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('deleteRecordId').value = b.dataset.del;
+        document.getElementById('deleteReasonInput').value = '';
+        document.getElementById('deleteModal').classList.remove('hidden');
+      }));
+
+      // Recycle Bin
+      document.getElementById('binEmpty').classList.toggle('hidden', del.length > 0);
+      document.getElementById('binBody').innerHTML = del.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-mono">${r.date} ${r.time}</td>
+          <td class="px-4 py-3 font-semibold">${r.name} (${r.empId})</td>
+          <td class="px-4 py-3">${r.action}</td>
+          <td class="px-4 py-3 text-slate-500">${r.deletedAt || '-'}</td>
+          <td class="px-4 py-3 text-rose-700">${r.deleteReason || '-'}</td>
+          <td class="px-4 py-3 text-right space-x-1">
+            <button data-restore="${r.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Restore</button>
+            <button data-purge="${r.id}" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700">Purge</button>
+          </td>
+        </tr>`).join('');
+      document.querySelectorAll('[data-restore]').forEach(b => b.addEventListener('click', () => restoreRecord(b.dataset.restore)));
+      document.querySelectorAll('[data-purge]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('purgeRecordId').value = b.dataset.purge;
+        document.getElementById('purgeConfirmInput').value = '';
+        document.getElementById('purgeModal').classList.remove('hidden');
+      }));
+
+      // Audit Log
+      document.getElementById('auditBody').innerHTML = state.auditLog.map(a => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono text-slate-500 whitespace-nowrap">${a.ts}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.event === 'DEVICE_MISMATCH' || a.event === 'PURGE' ? 'bg-rose-100 text-rose-700' : a.event === 'EDIT' || a.event === 'DEVICE_RESET' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-50 text-indigo-700'}">${a.event}</span></td>
+          <td class="px-4 py-2.5 font-semibold">${a.emp}</td>
+          <td class="px-4 py-2.5 text-slate-600">${a.details}</td>
+        </tr>`).join('');
+
+      // Settings populate
+      document.getElementById('setBaseUrl').value = state.settings.baseUrl || '';
+      document.getElementById('setStartTime').value = state.settings.startTime;
+      document.getElementById('setGraceMins').value = state.settings.graceMins;
+      document.getElementById('setQrMins').value = String(state.settings.qrMins);
+      document.getElementById('setDeviceLock').checked = Boolean(state.settings.deviceLock);
+
+      // Employee Directory
+      document.getElementById('empDirList').innerHTML = state.employees.map(e => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-900">${e.name} <span class="font-mono text-slate-500">(${e.id})</span></p>
+            <p class="text-[11px] text-slate-500">Mobile: ${e.phone} • PIN: <span class="font-mono font-bold text-slate-700">${e.pin}</span> • Device: <span class="${e.boundDevice ? 'text-emerald-600 font-semibold' : 'text-slate-400'}">${e.boundDevice || 'Unbound'}</span></p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            ${e.boundDevice ? `<button data-reset-dev="${e.id}" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold hover:bg-amber-200">Reset Lock</button>` : ''}
+            <button data-del-emp="${e.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>`).join('');
+
+      document.querySelectorAll('[data-reset-dev]').forEach(b => b.addEventListener('click', () => {
+        const emp = state.employees.find(x => x.id === b.dataset.resetDev);
+        if (emp) {
+          const old = emp.boundDevice;
+          emp.boundDevice = null;
+          addAudit('DEVICE_RESET', `${emp.name} (${emp.id})`, `Reset bound device lock (was ${old})`);
+          saveState(); renderAll(); toast(`Device lock reset for ${emp.name}`, 'info');
+        }
+      }));
+      document.querySelectorAll('[data-del-emp]').forEach(b => b.addEventListener('click', () => {
+        state.employees = state.employees.filter(x => x.id !== b.dataset.delEmp);
+        saveState(); renderAll(); toast('Employee removed.', 'info');
+      }));
+
+      lucide.createIcons();
+    }
+
+    // Modal & Recovery Actions
+    function openEditModal(id) {
+      const r = state.records.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('editRecordId').value = r.id;
+      document.getElementById('editDate').value = r.date;
+      document.getElementById('editTime').value = r.time;
+      document.getElementById('editAction').value = r.action;
+      document.getElementById('editNote').value = '';
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function restoreRecord(id) {
+      const r = state.records.find(x => x.id === id);
+      if (!r) return;
+      r.deleted = false;
+      addAudit('RESTORE', `${r.name} (${r.empId})`, `Restored ${r.date} ${r.time} (${r.action}) from Recycle Bin`);
+      saveState(); renderAll(); toast('Record restored!', 'success');
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`view-${name}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b.dataset.tab === name
+          ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition bg-white text-slate-900 shadow-sm'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition text-slate-600 hover:text-slate-900';
+      });
+      if (name === 'mobile') validateMobileTokenBanner();
+    }
+
+    // =========================================================
+    // EVENT WIRING
+    // =========================================================
+    function wireEvents() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('rotateNowBtn').addEventListener('click', () => { rotateQR(); toast('QR rotated!', 'info'); });
+      document.getElementById('simulateScanBtn').addEventListener('click', () => { scannedTokenOverride = activeToken; switchTab('mobile'); validateMobileTokenBanner(); });
+      document.getElementById('fullscreenBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      // Mobile Auth Toggle
+      document.getElementById('authModePinBtn').addEventListener('click', () => {
+        authMode = 'pin';
+        document.getElementById('authModePinBtn').className = 'px-2.5 py-1 rounded-md font-bold bg-white text-slate-900 shadow-sm';
+        document.getElementById('authModeOtpBtn').className = 'px-2.5 py-1 rounded-md font-semibold text-slate-500';
+        document.getElementById('pinInputArea').classList.remove('hidden');
+        document.getElementById('otpInputArea').classList.add('hidden');
+      });
+      document.getElementById('authModeOtpBtn').addEventListener('click', () => {
+        authMode = 'otp';
+        document.getElementById('authModeOtpBtn').className = 'px-2.5 py-1 rounded-md font-bold bg-white text-slate-900 shadow-sm';
+        document.getElementById('authModePinBtn').className = 'px-2.5 py-1 rounded-md font-semibold text-slate-500';
+        document.getElementById('otpInputArea').classList.remove('hidden');
+        document.getElementById('pinInputArea').classList.add('hidden');
+      });
+
+      document.getElementById('mobileEmpSelect').addEventListener('change', (e) => {
+        if (e.target.value) document.getElementById('mobileIdOrPhone').value = e.target.value;
+      });
+      document.getElementById('sendOtpBtn').addEventListener('click', () => {
+        const emp = findEmployee(document.getElementById('mobileIdOrPhone').value);
+        if (!emp) { toast('Select or enter a valid Employee ID / Mobile first.', 'error'); return; }
+        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+        otpTargetEmpId = emp.id;
+        const helper = document.getElementById('demoOtpHelper');
+        helper.classList.remove('hidden');
+        helper.textContent = `Demo SMS OTP for ${emp.phone}: ${generatedOtp}`;
+        toast('Demo OTP generated!', 'info');
+      });
+
+      document.getElementById('bigBtnIn').addEventListener('click', () => handlePunch('IN'));
+      document.getElementById('bigBtnOut').addEventListener('click', () => handlePunch('OUT'));
+      document.getElementById('scanAnotherBtn').addEventListener('click', () => {
+        document.getElementById('confirmCard').classList.add('hidden');
+        document.getElementById('mobileFormArea').classList.remove('hidden');
+        document.getElementById('mobilePinInput').value = '';
+        document.getElementById('mobileOtpInput').value = '';
+        document.getElementById('demoOtpHelper').classList.add('hidden');
+      });
+
+      // Dashboard
+      document.querySelectorAll('.report-tab').forEach(b => b.addEventListener('click', () => {
+        reportMode = b.dataset.report;
+        document.querySelectorAll('.report-tab').forEach(x => x.className = x === b
+          ? 'report-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm'
+          : 'report-tab px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600');
+        renderAll();
+      }));
+      document.getElementById('dashSearch').addEventListener('input', renderAll);
+      document.getElementById('dashDateFilter').addEventListener('change', renderAll);
+      document.getElementById('clearDateBtn').addEventListener('click', () => { document.getElementById('dashDateFilter').value = ''; renderAll(); });
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const csv = 'Date,Time,Employee,ID,Action,Late,LateMinutes,Method\n' +
+          activeRecords().map(r => `"${r.date}","${r.time}","${r.name}","${r.empId}","${r.action}",${r.isLate ? 'Yes' : 'No'},${r.lateMins || 0},"${r.method || 'PIN'}"`).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = `attendance_${todayStr()}.csv`;
+        a.click();
+        toast('CSV exported!', 'success');
+      });
+      document.getElementById('loadDemoBtn').addEventListener('click', () => {
+        const today = todayStr();
+        const demo = [
+          { id: 'DEMO-1', empId: 'EMP-101', name: 'Aarav Sharma', date: today, time: '08:55:10', action: 'IN', isLate: false, lateMins: 0, method: 'PIN', deleted: false },
+          { id: 'DEMO-2', empId: 'EMP-101', name: 'Aarav Sharma', date: today, time: '17:08:22', action: 'OUT', isLate: false, lateMins: 0, method: 'PIN', deleted: false },
+          { id: 'DEMO-3', empId: 'EMP-102', name: 'Priya Das', date: today, time: '09:34:05', action: 'IN', isLate: true, lateMins: 19, method: 'OTP', deleted: false }
+        ];
+        state.records = [...demo, ...state.records];
+        saveState(); renderAll(); toast('Demo attendance data loaded!', 'success');
+      });
+
+      // Modals
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => document.getElementById('deleteModal').classList.add('hidden'));
+      document.getElementById('deleteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const r = state.records.find(x => x.id === document.getElementById('deleteRecordId').value);
+        if (r) {
+          r.deleted = true;
+          r.deletedAt = new Date().toLocaleString('en-IN');
+          r.deleteReason = document.getElementById('deleteReasonInput').value.trim();
+          addAudit('SOFT_DELETE', `${r.name} (${r.empId})`, `Moved ${r.date} ${r.time} (${r.action}) to bin. Reason: ${r.deleteReason}`);
+          saveState(); renderAll(); toast('Moved to Recycle Bin.', 'warning');
+        }
+        document.getElementById('deleteModal').classList.add('hidden');
+      });
+
+      document.getElementById('cancelEditBtn').addEventListener('click', () => document.getElementById('editModal').classList.add('hidden'));
+      document.getElementById('editForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const r = state.records.find(x => x.id === document.getElementById('editRecordId').value);
+        if (r) {
+          const oldVal = `${r.date} ${r.time} (${r.action})`;
+          r.date = document.getElementById('editDate').value;
+          r.time = document.getElementById('editTime').value;
+          r.action = document.getElementById('editAction').value;
+          const lateM = r.action === 'IN' ? Math.max(0, toMins(r.time) - (toMins(state.settings.startTime) + Number(state.settings.graceMins || 0))) : 0;
+          r.isLate = lateM > 0; r.lateMins = lateM;
+          const note = document.getElementById('editNote').value.trim();
+          addAudit('EDIT', `${r.name} (${r.empId})`, `${oldVal} → ${r.date} ${r.time} (${r.action}) | Note: ${note}`);
+          saveState(); renderAll(); toast('Record updated & audited.', 'success');
+        }
+        document.getElementById('editModal').classList.add('hidden');
+      });
+
+      document.getElementById('cancelPurgeBtn').addEventListener('click', () => document.getElementById('purgeModal').classList.add('hidden'));
+      document.getElementById('purgeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('purgeConfirmInput').value.trim() !== 'PURGE') {
+          toast('Type PURGE in capitals to confirm.', 'error'); return;
+        }
+        const id = document.getElementById('purgeRecordId').value;
+        const r = state.records.find(x => x.id === id);
+        if (r) {
+          addAudit('PURGE', `${r.name} (${r.empId})`, `Permanently purged ${r.date} ${r.time} (${r.action})`);
+          state.records = state.records.filter(x => x.id !== id);
+          saveState(); renderAll(); toast('Permanently purged from Recycle Bin.', 'warning');
+        }
+        document.getElementById('purgeModal').classList.add('hidden');
+      });
+
+      // Settings & Backup
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.settings = {
+          baseUrl: document.getElementById('setBaseUrl').value.trim(),
+          startTime: document.getElementById('setStartTime').value,
+          graceMins: Number(document.getElementById('setGraceMins').value),
+          qrMins: Number(document.getElementById('setQrMins').value),
+          deviceLock: document.getElementById('setDeviceLock').checked
+        };
+        saveState(); rotateQR(); renderAll(); toast('Settings saved!', 'success');
+      });
+
+      document.getElementById('addEmpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emp = {
+          id: document.getElementById('newEmpId').value.trim().toUpperCase(),
+          name: document.getElementById('newEmpName').value.trim(),
+          phone: document.getElementById('newEmpPhone').value.trim(),
+          pin: document.getElementById('newEmpPin').value.trim(),
+          boundDevice: null
+        };
+        state.employees.push(emp);
+        saveState(); e.target.reset(); renderAll(); toast(`Added ${emp.name}`, 'success');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+        a.download = `smartqr_full_backup_${todayStr()}.json`;
+        a.click();
+        toast('Full JSON backup downloaded!', 'success');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.settings && Array.isArray(parsed.employees)) {
+              state = parsed;
+              saveState(); rotateQR(); renderAll();
+              toast('Backup restored successfully!', 'success');
+            } else { toast('Invalid backup JSON file.', 'error'); }
+          } catch (_) { toast('Failed to read backup file.', 'error'); }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    // Bootstrap
+    window.addEventListener('DOMContentLoaded', () => {
+      wireEvents();
+      rotateQR();
+      renderAll();
+      startClocks();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'scan') {
+        scannedTokenOverride = params.get('token') || '';
+        switchTab('mobile');
+        validateMobileTokenBanner();
+      }
+    });
+  </script>
 </body>
 </html>
