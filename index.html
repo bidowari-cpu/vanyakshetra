@@ -22,6 +22,10 @@
     body.employee-scan-mode #tab-mobile {
       display: block !important;
     }
+    /* Minimal Entrance Display Fullscreen Overlay (only required scan data) */
+    #entranceDisplayOverlay.active {
+      display: flex !important;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; }
@@ -30,6 +34,44 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- MINIMAL ENTRANCE DISPLAY OVERLAY (FULLSCREEN KIOSK) -->
+  <div id="entranceDisplayOverlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-between p-6 sm:p-10 select-none">
+    <div class="w-full max-w-4xl flex items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-semibold">Entrance QR Check-In</p>
+        <h2 id="displayOrgName" class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1">Vanyakshetra Smart Attendance</h2>
+      </div>
+      <div class="text-right">
+        <div id="displayClock" class="text-3xl sm:text-5xl font-mono font-bold text-white">--:--:--</div>
+        <div id="displayDate" class="text-xs sm:text-sm text-slate-400 mt-0.5">--</div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-center my-auto py-6">
+      <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl qr-box">
+        <div id="displayQrCanvas" class="w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] flex items-center justify-center"></div>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
+        <span class="px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono font-semibold">
+          Refreshes in <strong id="displayCountdown">--s</strong>
+        </span>
+        <span id="displayModePill" class="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-semibold">
+          Server-Signed Live Token
+        </span>
+      </div>
+      <p class="mt-3 text-xs sm:text-sm text-slate-400 text-center max-w-md">
+        Point your phone camera at the QR code to open Check-In / Check-Out. No employee names or attendance counts are shown here.
+      </p>
+    </div>
+
+    <div class="w-full max-w-4xl flex items-center justify-between text-xs text-slate-500 border-t border-slate-800/80 pt-3">
+      <span>Anti-Buddy-Punching Protected Display</span>
+      <button type="button" id="exitEntranceDisplayBtn" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
+        Exit Display
+      </button>
+    </div>
+  </div>
 
   <!-- TOP NAVIGATION & STATUS BAR (ADMIN / KIOSK) -->
   <header class="bg-slate-900 text-white shadow-md no-print sticky top-0 z-30">
@@ -44,10 +86,19 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="pendingQueueBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+          <i data-lucide="cloud-off" class="w-3.5 h-3.5"></i> <span id="pendingQueueCount">0</span> Queued
+        </span>
+        <span id="authStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Signed Out
+        </span>
+        <button type="button" id="authActionBtn" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">
+          Admin Sign In
+        </button>
         <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          Local Mode — Add Firebase Config
+          Local Fallback Mode
         </span>
       </div>
     </div>
@@ -70,7 +121,7 @@
           <i data-lucide="shield-check" class="w-4 h-4"></i> Audit Log
         </button>
         <button data-tab="setup" class="tab-btn px-3 py-1.5 rounded-lg flex items-center gap-1.5 whitespace-nowrap transition">
-          <i data-lucide="settings" class="w-4 h-4"></i> Setup & Employees
+          <i data-lucide="settings" class="w-4 h-4"></i> Setup &amp; Employees
         </button>
       </nav>
     </div>
@@ -79,8 +130,8 @@
   <!-- LOCAL MODE BANNER -->
   <div id="localModeBanner" class="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span><strong>Testing in Local Mode:</strong> Paste your Firebase config in <code class="bg-amber-100 px-1 rounded">FIREBASE_CONFIG</code> to sync across devices.</span>
-      <button onclick="openSetupModal()" class="underline font-semibold hover:text-amber-700">View Quick Setup Steps</button>
+      <span><strong>Protected Commercial Architecture:</strong> Set <code class="bg-amber-100 px-1 rounded">ENABLE_SERVER_FUNCTIONS = true</code> after deploying <code class="bg-amber-100 px-1 rounded">mintQrToken</code>, <code class="bg-amber-100 px-1 rounded">submitAttendancePunch</code>, and <code class="bg-amber-100 px-1 rounded">getMyAttendanceSummary</code>.</span>
+      <button onclick="openSetupModal()" class="underline font-semibold hover:text-amber-700">Security &amp; Rules Guide</button>
     </div>
   </div>
 
@@ -91,18 +142,18 @@
     <section id="tab-kiosk" class="tab-panel hidden">
       <div class="grid lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-slate-900 text-white rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center relative">
-          <div class="w-full flex items-center justify-between mb-4">
+          <div class="w-full flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Live Entrance Kiosk</p>
               <div id="kioskClock" class="text-2xl sm:text-3xl font-mono font-bold mt-0.5">--:--:--</div>
               <div id="kioskDate" class="text-xs text-slate-400">--</div>
             </div>
-            <div class="flex items-center gap-2 no-print">
+            <div class="flex flex-wrap items-center gap-2 no-print">
               <button id="simulateScanBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold flex items-center gap-1.5">
                 <i data-lucide="scan-line" class="w-4 h-4"></i> Simulate Employee Scan
               </button>
-              <button id="fullscreenBtn" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold flex items-center gap-1.5">
-                <i data-lucide="maximize" class="w-4 h-4"></i> Fullscreen
+              <button id="entranceDisplayBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i> Entrance Display Fullscreen
               </button>
             </div>
           </div>
@@ -120,7 +171,7 @@
               <span id="countdownText" class="absolute inset-0 flex items-center justify-center text-xs font-mono font-bold">--</span>
             </div>
             <div>
-              <p class="text-xs text-slate-400">Active Token</p>
+              <p class="text-xs text-slate-400">Active Nonce</p>
               <p id="activeTokenText" class="font-mono font-bold text-emerald-400 text-lg tracking-widest">------</p>
             </div>
             <button id="rotateNowBtn" class="ml-2 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs flex items-center gap-1">
@@ -142,7 +193,7 @@
             <span id="liveFeedCount" class="text-xs bg-emerald-100 text-emerald-700 font-semibold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="liveFeedList" class="space-y-2.5 overflow-y-auto max-h-[420px] pr-1 text-sm">
-            <p class="text-slate-400 text-xs text-center py-8">No punches recorded today yet.</p>
+            <p class="text-slate-400 text-xs text-center py-8">Sign in as Admin/Kiosk to view live punches.</p>
           </div>
         </div>
       </div>
@@ -177,15 +228,13 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">4-Digit Security PIN</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Security PIN</label>
                 <input id="mobilePinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter your PIN" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono tracking-widest focus:ring-2 focus:ring-emerald-500 outline-none" />
               </div>
 
-              <div class="flex items-center justify-between gap-2">
-                <button type="button" id="viewMyHistoryBtn" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
-                  Verify & View My Attendance
-                </button>
-              </div>
+              <button type="button" id="viewMyHistoryBtn" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                Verify &amp; View My Attendance
+              </button>
 
               <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
                 <div class="flex items-center justify-between">
@@ -221,7 +270,7 @@
           </div>
         </div>
 
-        <!-- PERSONAL ATTENDANCE SUMMARY (SHOWN ONLY AFTER EMPLOYEE PIN VERIFICATION) -->
+        <!-- PERSONAL ATTENDANCE SUMMARY -->
         <div id="myAttendanceCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
@@ -270,15 +319,15 @@
     <section id="tab-dashboard" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Present Today</p>
+          <p class="text-xs text-slate-500 font-medium">Checked In Today</p>
           <p id="kpiPresent" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Checked Out</p>
-          <p id="kpiOut" class="text-2xl font-bold text-sky-600 mt-1">0</p>
+          <p class="text-xs text-slate-500 font-medium">Not Yet Checked In</p>
+          <p id="kpiNotCheckedIn" class="text-2xl font-bold text-amber-600 mt-1">0</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <p class="text-xs text-slate-500 font-medium">Total Employees</p>
+          <p class="text-xs text-slate-500 font-medium">Active Employees</p>
           <p id="kpiTotalEmp" class="text-2xl font-bold text-slate-800 mt-1">0</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -287,6 +336,59 @@
         </div>
       </div>
 
+      <!-- TWO-SECTION LIVE ROSTER (ORDERED BY EARLIEST CHECK-IN) -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Checked In (Earliest First)
+              </h2>
+              <p class="text-xs text-slate-500">Sorted chronologically by first check-in time today.</p>
+            </div>
+            <span id="checkedInCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">0</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="uppercase bg-emerald-50/70 text-emerald-900 border-b border-emerald-100">
+                <tr>
+                  <th class="px-2.5 py-2">#</th>
+                  <th class="px-2.5 py-2">Employee</th>
+                  <th class="px-2.5 py-2">First IN</th>
+                  <th class="px-2.5 py-2">Latest</th>
+                </tr>
+              </thead>
+              <tbody id="checkedInListBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Not Yet Checked In
+              </h2>
+              <p class="text-xs text-slate-500">Active employees with no check-in recorded today.</p>
+            </div>
+            <span id="notCheckedInCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="uppercase bg-amber-50/70 text-amber-900 border-b border-amber-100">
+                <tr>
+                  <th class="px-2.5 py-2">ID</th>
+                  <th class="px-2.5 py-2">Employee</th>
+                  <th class="px-2.5 py-2">Device</th>
+                </tr>
+              </thead>
+              <tbody id="notCheckedInListBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE LOGS & CONTROLS -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 print-full">
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2">
@@ -299,6 +401,7 @@
             <input id="dashSearch" type="text" placeholder="Search name or ID..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm w-48" />
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="syncQueueBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Retry Offline Queue</button>
             <button id="loadDemoBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Load Demo Data</button>
             <button id="exportCsvBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1">
               <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
@@ -355,7 +458,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
         <div>
           <h2 class="font-bold text-slate-800">Immutable Audit Log</h2>
-          <p class="text-xs text-slate-500">Chronological trail of all check-ins, edits, soft deletes, restores, and device mismatch alerts.</p>
+          <p class="text-xs text-slate-500">Chronological trail of all check-ins, edits, soft deletes, restores, offboarding, and device mismatch alerts.</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
@@ -375,12 +478,12 @@
 
     <!-- 6. SETUP & EMPLOYEES TAB -->
     <section id="tab-setup" class="tab-panel hidden space-y-6">
-      <div class="grid lg:grid-cols-2 gap-6">
+      <div class="grid lg:grid-cols-3 gap-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h2 class="font-bold text-slate-800">Organization & QR Settings</h2>
+          <h2 class="font-bold text-slate-800">Organization &amp; QR Settings</h2>
           <div class="space-y-3 text-sm">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Organization Name</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">School / Organization Name</label>
               <input id="cfgOrgName" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
             </div>
             <div>
@@ -413,23 +516,29 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h2 class="font-bold text-slate-800">Employee Directory</h2>
-          <form id="addEmpForm" class="grid grid-cols-3 gap-2 text-xs">
-            <input id="newEmpId" placeholder="ID (EMP-104)" required class="rounded-lg border border-slate-300 px-2.5 py-2" />
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-slate-800">Employee Directory</h2>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600">
+              <input id="showOffboardedToggle" type="checkbox" class="accent-slate-800" /> Show Offboarded
+            </label>
+          </div>
+          <form id="addEmpForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <input id="newEmpId" placeholder="ID (EMP-104)" required class="rounded-lg border border-slate-300 px-2.5 py-2 font-mono uppercase" />
             <input id="newEmpName" placeholder="Full Name" required class="rounded-lg border border-slate-300 px-2.5 py-2" />
             <input id="newEmpPin" placeholder="4-Digit PIN" required maxlength="6" class="rounded-lg border border-slate-300 px-2.5 py-2 font-mono" />
-            <button type="submit" class="col-span-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Add Employee</button>
+            <button type="submit" class="py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Add Employee</button>
           </form>
-          <div class="overflow-y-auto max-h-72">
+          <div class="overflow-x-auto max-h-80">
             <table class="w-full text-xs text-left">
               <thead class="uppercase bg-slate-50 text-slate-500 border-b">
                 <tr>
                   <th class="px-2 py-2">ID</th>
                   <th class="px-2 py-2">Name</th>
                   <th class="px-2 py-2">PIN</th>
+                  <th class="px-2 py-2">Status</th>
                   <th class="px-2 py-2">Device</th>
-                  <th class="px-2 py-2">Action</th>
+                  <th class="px-2 py-2">Actions</th>
                 </tr>
               </thead>
               <tbody id="empTableBody" class="divide-y divide-slate-100"></tbody>
@@ -440,17 +549,79 @@
     </section>
   </main>
 
+  <!-- ADMIN SIGN-IN MODAL (FIREBASE AUTH) -->
+  <div id="authModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900">Admin / Kiosk Sign In</h3>
+        <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="authLoginForm" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+          <input id="authEmailInput" type="email" required placeholder="admin@vanyakshetra.in" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input id="authPasswordInput" type="password" required placeholder="••••••••" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs p-2.5"></div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Sign In with Firebase Auth</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT EMPLOYEE MODAL -->
+  <div id="editEmpModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900">Edit Employee</h3>
+        <button type="button" onclick="closeEditEmpModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="editEmpForm" class="space-y-3 text-xs">
+        <input id="editEmpOriginalId" type="hidden" />
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Employee ID</label>
+          <input id="editEmpId" required class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono uppercase" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Full Name</label>
+          <input id="editEmpName" required class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">PIN</label>
+          <input id="editEmpPin" required maxlength="6" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Employment Status</label>
+          <select id="editEmpStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white">
+            <option value="active">Active</option>
+            <option value="offboarded">Offboarded (Soft)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="editEmpClearDevice" type="checkbox" class="accent-emerald-600 w-4 h-4" />
+          <label for="editEmpClearDevice" class="text-slate-700">Clear locked device ID</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditEmpModal()" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- SETUP GUIDE MODAL -->
   <div id="setupModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg">Connect Free Firebase Firestore</h3>
+        <h3 class="font-bold text-lg">Production Auth, Functions &amp; Rules</h3>
         <button onclick="document.getElementById('setupModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">&times;</button>
       </div>
       <ol class="list-decimal list-inside text-sm space-y-2 text-slate-700">
-        <li>Go to <strong>console.firebase.google.com</strong> and create a free project.</li>
-        <li>Register a <strong>Web</strong> app and copy <code>firebaseConfig</code>.</li>
-        <li>Create a <strong>Firestore Database</strong> and allow read/write on <code>qr_tokens</code> and <code>organizations/{orgId}/*</code>.</li>
+        <li>Enable <strong>Email/Password</strong> &amp; <strong>Anonymous</strong> Auth; attach custom claims <code>orgId</code> and <code>role</code>.</li>
+        <li>Deploy callable Cloud Functions: <code>mintQrToken</code>, <code>submitAttendancePunch</code>, and <code>getMyAttendanceSummary</code>.</li>
+        <li>Set <code>ENABLE_SERVER_FUNCTIONS = true</code> in this file and publish strict Firestore Security Rules.</li>
       </ol>
       <button onclick="document.getElementById('setupModal').classList.add('hidden')" class="w-full py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold">Got It</button>
     </div>
@@ -458,6 +629,12 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInAnonymously, signOut
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getFunctions, httpsCallable
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-functions.js";
     import {
       getFirestore, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc,
       collection, onSnapshot, query, orderBy, serverTimestamp
@@ -472,19 +649,28 @@
       appId: "1:801486909817:web:f4255f8ce3ca210b24ffa8"
     };
 
+    const FUNCTIONS_REGION = "asia-south1";
+    const ENABLE_SERVER_FUNCTIONS = true; // Enabled for server-verified QR & PIN checks
     const CLOCK_SKEW_MS = 15000;
     const GRACE_WINDOW_MS = 30000;
 
     const isFirebaseConfigured = Boolean(FIREBASE_CONFIG.apiKey) && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    let app = null;
     let db = null;
+    let auth = null;
+    let functionsClient = null;
+    let currentUser = null;
+    let userClaims = {};
 
     if (isFirebaseConfigured) {
       try {
-        const app = initializeApp(FIREBASE_CONFIG);
+        app = initializeApp(FIREBASE_CONFIG);
         db = getFirestore(app);
+        auth = getAuth(app);
+        functionsClient = getFunctions(app, FUNCTIONS_REGION);
         const badge = document.getElementById("cloudStatusBadge");
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Synced (Firebase)`;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Firebase Connected`;
         document.getElementById("localModeBanner").classList.add("hidden");
       } catch (err) {
         console.error("Firebase init failed:", err);
@@ -492,7 +678,9 @@
     }
 
     const STORE_KEY = "vanyakshetra_smart_qr_state_v1";
+    const QUEUE_KEY = "vanyakshetra_offline_queue_v1";
     const DEVICE_KEY = "vanyakshetra_device_id";
+
     const defaultState = {
       settings: {
         orgName: "Vanyakshetra Smart Attendance",
@@ -502,27 +690,31 @@
         deviceLock: true
       },
       employees: [
-        { id: "EMP-101", name: "Bidyut Dowari", pin: "1234", deviceId: null },
-        { id: "EMP-102", name: "Plabita Gogoi", pin: "5678", deviceId: null },
-        { id: "EMP-103", name: "Demo Staff", pin: "4321", deviceId: null }
+        { id: "EMP-101", name: "Bidyut Dowari", pin: "1234", deviceId: null, status: "active" },
+        { id: "EMP-102", name: "Plabita Gogoi", pin: "5678", deviceId: null, status: "active" },
+        { id: "EMP-103", name: "Demo Staff", pin: "4321", deviceId: null, status: "active" }
       ],
       attendance: [],
       audit: [],
       activeToken: null,
       tokenExpiresAt: 0,
       previousToken: null,
-      previousExpiresAt: 0
+      previousExpiresAt: 0,
+      signedQrUrl: null
     };
 
     function loadState() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
         if (!parsed || typeof parsed !== "object") return structuredClone(defaultState);
+        const employees = Array.isArray(parsed.employees) && parsed.employees.length
+          ? parsed.employees.map(e => ({ status: "active", deviceId: null, ...e }))
+          : structuredClone(defaultState.employees);
         return {
           ...structuredClone(defaultState),
           ...parsed,
           settings: { ...defaultState.settings, ...(parsed.settings || {}) },
-          employees: Array.isArray(parsed.employees) && parsed.employees.length ? parsed.employees : structuredClone(defaultState.employees),
+          employees,
           attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
           audit: Array.isArray(parsed.audit) ? parsed.audit : []
         };
@@ -531,7 +723,17 @@
       }
     }
 
+    function loadQueue() {
+      try {
+        const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+        return Array.isArray(q) ? q : [];
+      } catch {
+        return [];
+      }
+    }
+
     let state = loadState();
+    let offlineQueue = loadQueue();
     let deviceId = localStorage.getItem(DEVICE_KEY);
     if (!deviceId) {
       deviceId = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
@@ -542,6 +744,8 @@
     const isScanMode = urlParams.get("m") === "scan";
     const scannedOrgId = (urlParams.get("o") || "").trim() || state.settings.orgId;
     const scannedTokenParam = (urlParams.get("t") || "").trim();
+    const scannedSigParam = (urlParams.get("sig") || "").trim();
+    const scannedExpParam = Number(urlParams.get("e") || 0);
 
     if (isScanMode) {
       document.body.classList.add("employee-scan-mode");
@@ -551,6 +755,15 @@
     let tokenValid = false;
     let verifiedTokenValue = null;
     let unlockedEmployee = null;
+    let serverPersonalSummary = null;
+    let entranceDisplayActive = false;
+
+    function isStaffAuthenticated() {
+      if (!auth) return true;
+      if (!currentUser || currentUser.isAnonymous) return false;
+      if (!ENABLE_SERVER_FUNCTIONS) return true;
+      return ["admin", "manager", "kiosk"].includes(userClaims.role);
+    }
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -564,6 +777,38 @@
     function saveLocal() {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
     }
+
+    function saveQueue() {
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(offlineQueue));
+      const badge = document.getElementById("pendingQueueBadge");
+      const countEl = document.getElementById("pendingQueueCount");
+      countEl.textContent = offlineQueue.length;
+      if (offlineQueue.length > 0) badge.classList.remove("hidden");
+      else badge.classList.add("hidden");
+    }
+
+    async function flushOfflineQueue() {
+      if (!navigator.onLine || offlineQueue.length === 0) return;
+      const remaining = [];
+      for (const item of offlineQueue) {
+        try {
+          if (ENABLE_SERVER_FUNCTIONS && functionsClient) {
+            const fn = httpsCallable(functionsClient, "submitAttendancePunch");
+            await fn({ ...item.payload, replayPunchId: item.punchId });
+          } else if (db) {
+            const targetOrg = item.orgId || state.settings.orgId;
+            await setDoc(doc(db, "organizations", targetOrg, "attendance", item.punchId), item.record, { merge: true });
+            if (item.audit) await addDoc(collection(db, "organizations", targetOrg, "audit"), item.audit);
+          }
+        } catch {
+          remaining.push(item);
+        }
+      }
+      offlineQueue = remaining;
+      saveQueue();
+    }
+
+    window.addEventListener("online", flushOfflineQueue);
 
     function genToken() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -585,11 +830,17 @@
     let unsubEmployees = null;
     let subscribedOrgId = null;
 
+    function clearFirestoreListeners() {
+      if (unsubAttendance) { unsubAttendance(); unsubAttendance = null; }
+      if (unsubAudit) { unsubAudit(); unsubAudit = null; }
+      if (unsubEmployees) { unsubEmployees(); unsubEmployees = null; }
+      subscribedOrgId = null;
+    }
+
     function bindFirestoreListeners(orgId) {
-      if (!db || subscribedOrgId === orgId) return;
-      if (unsubAttendance) unsubAttendance();
-      if (unsubAudit) unsubAudit();
-      if (unsubEmployees) unsubEmployees();
+      if (!db || !isStaffAuthenticated()) return;
+      if (subscribedOrgId === orgId) return;
+      clearFirestoreListeners();
       subscribedOrgId = orgId;
 
       unsubAttendance = onSnapshot(
@@ -617,7 +868,7 @@
         collection(db, "organizations", orgId, "employees"),
         snap => {
           if (!snap.empty) {
-            state.employees = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            state.employees = snap.docs.map(d => ({ status: "active", deviceId: null, ...d.data(), id: d.id }));
             saveLocal();
             renderAll({ syncInputs: false });
           }
@@ -628,66 +879,124 @@
 
     async function addAudit(event, empLabel, details, orgId = scannedOrgId) {
       const entry = { timestamp: Date.now(), event, empLabel, details };
-      if (db) {
+      if (!ENABLE_SERVER_FUNCTIONS && db && navigator.onLine && isStaffAuthenticated()) {
         try {
           await addDoc(collection(db, "organizations", orgId, "audit"), entry);
+          return;
         } catch (err) {
           console.error("Audit write failed:", err);
         }
-      } else {
-        state.audit.unshift({ id: "AUD-" + Date.now(), ...entry });
-        saveLocal();
-        renderAudit();
-        renderKPIs();
       }
+      state.audit.unshift({ id: "AUD-" + Date.now(), ...entry });
+      saveLocal();
+      renderAudit();
+      renderKPIs();
+    }
+
+    function renderQrIntoContainer(containerId, size, url) {
+      const el = document.getElementById(containerId);
+      if (!el || !url) return;
+      el.innerHTML = "";
+      new QRCode(el, { text: url, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
     }
 
     async function rotateQrToken() {
       if (isScanMode) return;
-      const prevToken = state.activeToken;
-      const prevExpiresAt = Math.max(state.tokenExpiresAt || 0, Date.now() + GRACE_WINDOW_MS);
-      const token = genToken();
-      const ttlMs = Math.max(1, Number(state.settings.rotateMinutes) || 2) * 60 * 1000;
-      const expiresAt = Date.now() + ttlMs;
-
-      state.previousToken = prevToken;
-      state.previousExpiresAt = prevExpiresAt;
-      state.activeToken = token;
-      state.tokenExpiresAt = expiresAt;
-      saveLocal();
-
       const orgId = state.settings.orgId;
-      if (db) {
+      const ttlMs = Math.max(1, Number(state.settings.rotateMinutes) || 2) * 60 * 1000;
+      let url = "";
+      let nonce = "";
+      let expiresAt = Date.now() + ttlMs;
+
+      if (ENABLE_SERVER_FUNCTIONS && functionsClient) {
         try {
-          await setDoc(doc(db, "qr_tokens", orgId), {
-            token, expiresAt, previousToken: prevToken, previousExpiresAt: prevExpiresAt, updatedAt: serverTimestamp()
-          }, { merge: true });
+          const mintFn = httpsCallable(functionsClient, "mintQrToken");
+          const res = await mintFn({ orgId, ttlMs });
+          const data = res.data || {};
+          nonce = data.nonce || "";
+          expiresAt = Number(data.expiresAt || expiresAt);
+          url = data.url || `${getCleanBaseUrl()}?m=scan&o=${encodeURIComponent(orgId)}&t=${encodeURIComponent(nonce)}&e=${expiresAt}&sig=${encodeURIComponent(data.sig || "")}`;
         } catch (err) {
-          console.error("QR token sync failed:", err);
+          console.error("mintQrToken failed:", err);
+          return;
         }
+      } else {
+        const prevToken = state.activeToken;
+        const prevExpiresAt = Math.max(state.tokenExpiresAt || 0, Date.now() + GRACE_WINDOW_MS);
+        nonce = genToken();
+        state.previousToken = prevToken;
+        state.previousExpiresAt = prevExpiresAt;
+        if (db && isStaffAuthenticated()) {
+          try {
+            await setDoc(doc(db, "qr_tokens", orgId), {
+              token: nonce, expiresAt, previousToken: prevToken, previousExpiresAt: prevExpiresAt, updatedAt: serverTimestamp()
+            }, { merge: true });
+          } catch (err) {
+            console.error("QR token sync failed:", err);
+          }
+        }
+        url = `${getCleanBaseUrl()}?m=scan&o=${encodeURIComponent(orgId)}&t=${encodeURIComponent(nonce)}`;
       }
 
-      const url = `${getCleanBaseUrl()}?m=scan&o=${encodeURIComponent(orgId)}&t=${encodeURIComponent(token)}`;
-      document.getElementById("activeTokenText").textContent = token;
+      state.activeToken = nonce;
+      state.tokenExpiresAt = expiresAt;
+      state.signedQrUrl = url;
+      saveLocal();
+
+      document.getElementById("activeTokenText").textContent = nonce || "SIGNED";
       document.getElementById("rawQrUrl").textContent = url;
-      const canvasEl = document.getElementById("qrCanvas");
-      canvasEl.innerHTML = "";
-      new QRCode(canvasEl, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+      renderQrIntoContainer("qrCanvas", 220, url);
+      if (entranceDisplayActive) {
+        const size = window.innerWidth < 640 ? 260 : 340;
+        renderQrIntoContainer("displayQrCanvas", size, url);
+      }
     }
 
     function updateClockAndRing() {
       if (isScanMode) return;
       const now = new Date();
-      document.getElementById("kioskClock").textContent = now.toLocaleTimeString("en-IN", { hour12: true });
-      document.getElementById("kioskDate").textContent = now.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      const timeStr = now.toLocaleTimeString("en-IN", { hour12: true });
+      const dateStr = now.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
+      document.getElementById("kioskClock").textContent = timeStr;
+      document.getElementById("kioskDate").textContent = dateStr;
+      document.getElementById("displayClock").textContent = timeStr;
+      document.getElementById("displayDate").textContent = dateStr;
+      document.getElementById("displayOrgName").textContent = state.settings.orgName;
 
       const ttlMs = Math.max(1, Number(state.settings.rotateMinutes) || 2) * 60 * 1000;
       const remaining = Math.max(0, (state.tokenExpiresAt || 0) - Date.now());
+      const secLeft = `${Math.ceil(remaining / 1000)}s`;
       const pct = Math.min(100, (remaining / ttlMs) * 100);
       document.getElementById("countdownRing").setAttribute("stroke-dasharray", `${pct}, 100`);
-      document.getElementById("countdownText").textContent = `${Math.ceil(remaining / 1000)}s`;
+      document.getElementById("countdownText").textContent = secLeft;
+      document.getElementById("displayCountdown").textContent = secLeft;
       if (!state.activeToken || remaining <= 0) rotateQrToken();
     }
+
+    // Minimal Fullscreen Entrance Display
+    async function openEntranceDisplay() {
+      entranceDisplayActive = true;
+      document.getElementById("displayOrgName").textContent = state.settings.orgName;
+      document.getElementById("displayModePill").textContent = ENABLE_SERVER_FUNCTIONS ? "Server-Signed Live Token" : "Rotating Live Token";
+      document.getElementById("entranceDisplayOverlay").classList.add("active");
+      const size = window.innerWidth < 640 ? 260 : 340;
+      renderQrIntoContainer("displayQrCanvas", size, state.signedQrUrl || `${getCleanBaseUrl()}?m=scan&o=${encodeURIComponent(state.settings.orgId)}&t=${encodeURIComponent(state.activeToken || "")}`);
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      } catch {}
+    }
+
+    async function closeEntranceDisplay() {
+      entranceDisplayActive = false;
+      document.getElementById("entranceDisplayOverlay").classList.remove("active");
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+      } catch {}
+    }
+
+    document.getElementById("entranceDisplayBtn").addEventListener("click", openEntranceDisplay);
+    document.getElementById("exitEntranceDisplayBtn").addEventListener("click", closeEntranceDisplay);
 
     window.switchTab = (tabName) => {
       if (isScanMode) return;
@@ -701,6 +1010,51 @@
       renderAll({ syncInputs: tabName === "setup" });
     };
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    // Auth Modal
+    window.closeAuthModal = () => document.getElementById("authModal").classList.add("hidden");
+    document.getElementById("authActionBtn").addEventListener("click", async () => {
+      if (auth && currentUser && !currentUser.isAnonymous) {
+        await signOut(auth);
+        return;
+      }
+      document.getElementById("authErrorBox").classList.add("hidden");
+      document.getElementById("authModal").classList.remove("hidden");
+    });
+
+    document.getElementById("authLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) return;
+      const errBox = document.getElementById("authErrorBox");
+      errBox.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("authEmailInput").value.trim(),
+          document.getElementById("authPasswordInput").value
+        );
+        closeAuthModal();
+      } catch (err) {
+        errBox.textContent = err.message || "Sign-in failed.";
+        errBox.classList.remove("hidden");
+      }
+    });
+
+    function renderAuthBadge() {
+      const badge = document.getElementById("authStatusBadge");
+      const btn = document.getElementById("authActionBtn");
+      if (auth && currentUser && !currentUser.isAnonymous) {
+        const roleLabel = userClaims.role ? ` (${userClaims.role})` : "";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        badge.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ${escapeHtml(currentUser.email || "Admin")}${escapeHtml(roleLabel)}`;
+        btn.textContent = "Sign Out";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700";
+        badge.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5"></i> Signed Out`;
+        btn.textContent = "Admin Sign In";
+      }
+      lucide.createIcons();
+    }
 
     async function verifyScannedToken(overrideToken = null) {
       const tokenToCheck = (overrideToken || scannedTokenParam || state.activeToken || "").trim();
@@ -716,8 +1070,23 @@
         return;
       }
 
+      if (ENABLE_SERVER_FUNCTIONS) {
+        if (scannedSigParam && scannedExpParam && Date.now() <= scannedExpParam + CLOCK_SKEW_MS) {
+          tokenValid = true;
+          verifiedTokenValue = tokenToCheck;
+          pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300";
+          pill.textContent = "✓ Signed QR Ready (Verified on Submit)";
+        } else {
+          tokenValid = false;
+          verifiedTokenValue = null;
+          pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300";
+          pill.textContent = "✗ Expired or Unsigned QR Token";
+        }
+        return;
+      }
+
       const now = Date.now();
-      if (db) {
+      if (db && isStaffAuthenticated()) {
         try {
           const snap = await getDoc(doc(db, "qr_tokens", scannedOrgId));
           if (snap.exists()) {
@@ -736,38 +1105,48 @@
           verifiedTokenValue = null;
           pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300";
           pill.textContent = "✗ Expired or Invalid Token";
+          return;
         } catch (err) {
           console.error("Token verification error:", err);
-          tokenValid = false;
-          verifiedTokenValue = null;
-          pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300";
-          pill.textContent = "Cloud verification failed";
         }
+      }
+
+      const isCurrent = tokenToCheck === state.activeToken && now <= ((state.tokenExpiresAt || 0) + CLOCK_SKEW_MS);
+      const isGrace = state.previousToken && tokenToCheck === state.previousToken && now <= ((state.previousExpiresAt || 0) + CLOCK_SKEW_MS);
+      if (isCurrent || isGrace) {
+        tokenValid = true;
+        verifiedTokenValue = tokenToCheck;
+        pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300";
+        pill.textContent = `✓ Token Valid (${tokenToCheck})`;
       } else {
-        const isCurrent = tokenToCheck === state.activeToken && now <= ((state.tokenExpiresAt || 0) + CLOCK_SKEW_MS);
-        const isGrace = state.previousToken && tokenToCheck === state.previousToken && now <= ((state.previousExpiresAt || 0) + CLOCK_SKEW_MS);
-        if (isCurrent || isGrace) {
-          tokenValid = true;
-          verifiedTokenValue = tokenToCheck;
-          pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300";
-          pill.textContent = `✓ Local Token Valid (${tokenToCheck})`;
-        } else {
-          tokenValid = false;
-          verifiedTokenValue = null;
-          pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300";
-          pill.textContent = "✗ Expired Token (Local Mode)";
-        }
+        tokenValid = false;
+        verifiedTokenValue = null;
+        pill.className = "mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300";
+        pill.textContent = "✗ Expired or Invalid Token";
       }
     }
 
-    function authenticateEmployeeInput() {
+    function authenticateEmployeeInput({ allowOffboarded = false } = {}) {
       const errBox = document.getElementById("mobileErrorBox");
       errBox.classList.add("hidden");
       const empId = document.getElementById("mobileEmpIdInput").value.trim().toUpperCase();
       const pin = document.getElementById("mobilePinInput").value.trim();
+      if (!empId || !pin) {
+        errBox.textContent = "Enter both Employee ID and PIN.";
+        errBox.classList.remove("hidden");
+        return null;
+      }
+      if (ENABLE_SERVER_FUNCTIONS) {
+        return { id: empId, pin, name: empId, status: "active" };
+      }
       const emp = state.employees.find(e => e.id.toUpperCase() === empId);
       if (!emp || emp.pin !== pin) {
         errBox.textContent = "Invalid Employee ID or PIN.";
+        errBox.classList.remove("hidden");
+        return null;
+      }
+      if (!allowOffboarded && emp.status === "offboarded") {
+        errBox.textContent = "This employee account is offboarded. Contact Admin.";
         errBox.classList.remove("hidden");
         return null;
       }
@@ -785,9 +1164,8 @@
 
       for (const r of records) {
         const ts = Number(r.timestamp || 0);
-        if (r.type === "IN") {
-          openInTs = ts;
-        } else if (r.type === "OUT" && openInTs !== null) {
+        if (r.type === "IN") openInTs = ts;
+        else if (r.type === "OUT" && openInTs !== null) {
           if (ts > openInTs) workedMs += (ts - openInTs);
           openInTs = null;
         }
@@ -805,18 +1183,18 @@
 
     function renderMyAttendance() {
       const card = document.getElementById("myAttendanceCard");
-      if (!unlockedEmployee) {
+      if (!unlockedEmployee && !serverPersonalSummary) {
         card.classList.add("hidden");
         return;
       }
-      const stats = computePersonalStats(unlockedEmployee.id);
+      const stats = serverPersonalSummary || computePersonalStats(unlockedEmployee.id);
       card.classList.remove("hidden");
-      document.getElementById("myProfileHeading").textContent = `${unlockedEmployee.name} (${unlockedEmployee.id})`;
+      document.getElementById("myProfileHeading").textContent = stats.heading || `${unlockedEmployee.name} (${unlockedEmployee.id})`;
       document.getElementById("myDaysPresent").textContent = stats.daysPresent;
       document.getElementById("myHoursWorked").textContent = `${stats.hoursWorked}h`;
       document.getElementById("myCurrentStatus").textContent = stats.status;
 
-      document.getElementById("myHistoryBody").innerHTML = stats.history.slice(0, 20).map(r => `
+      document.getElementById("myHistoryBody").innerHTML = (stats.history || []).slice(0, 20).map(r => `
         <tr>
           <td class="px-2.5 py-2 text-slate-600">${escapeHtml(new Date(r.timestamp).toLocaleDateString("en-IN"))}</td>
           <td class="px-2.5 py-2"><span class="px-2 py-0.5 rounded-full font-bold ${r.type === "IN" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${escapeHtml(r.type)}</span></td>
@@ -825,27 +1203,41 @@
       `).join("") || `<tr><td colspan="3" class="px-2.5 py-4 text-center text-slate-400">No attendance history yet.</td></tr>`;
     }
 
-    document.getElementById("viewMyHistoryBtn").addEventListener("click", () => {
-      const emp = authenticateEmployeeInput();
-      if (!emp) return;
-      unlockedEmployee = emp;
+    document.getElementById("viewMyHistoryBtn").addEventListener("click", async () => {
+      const authInput = authenticateEmployeeInput({ allowOffboarded: true });
+      if (!authInput) return;
+      const errBox = document.getElementById("mobileErrorBox");
+      errBox.classList.add("hidden");
+
+      if (ENABLE_SERVER_FUNCTIONS && functionsClient) {
+        try {
+          const fn = httpsCallable(functionsClient, "getMyAttendanceSummary");
+          const res = await fn({ orgId: scannedOrgId, empId: authInput.id, pin: authInput.pin });
+          serverPersonalSummary = res.data;
+          unlockedEmployee = authInput;
+          renderMyAttendance();
+          return;
+        } catch (err) {
+          errBox.textContent = err.message || "Could not load attendance summary.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+      }
+
+      serverPersonalSummary = null;
+      unlockedEmployee = authInput;
       renderMyAttendance();
     });
 
     document.getElementById("lockMyPortalBtn").addEventListener("click", () => {
       unlockedEmployee = null;
+      serverPersonalSummary = null;
       document.getElementById("mobilePinInput").value = "";
       renderMyAttendance();
     });
 
     document.getElementById("exitScanModeBtn").addEventListener("click", () => {
-      const code = prompt("Enter Admin PIN to open Kiosk/Dashboard:");
-      if (code === "9999") {
-        document.body.classList.remove("employee-scan-mode");
-        document.getElementById("scanFooterNotice").classList.add("hidden");
-        switchTab("dashboard");
-        rotateQrToken();
-      }
+      document.getElementById("authModal").classList.remove("hidden");
     });
 
     // Selfie capture
@@ -890,8 +1282,48 @@
         return;
       }
 
-      const emp = authenticateEmployeeInput();
+      const emp = authenticateEmployeeInput({ allowOffboarded: false });
       if (!emp) return;
+
+      const punchId = "PUN-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const payload = {
+        orgId: scannedOrgId,
+        nonce: verifiedTokenValue,
+        expiresAt: scannedExpParam || state.tokenExpiresAt || 0,
+        sig: scannedSigParam || "",
+        empId: emp.id,
+        pin: emp.pin,
+        type,
+        deviceId,
+        clientTimestamp: Date.now(),
+        hasSelfie: Boolean(selfieDataUrl)
+      };
+
+      if (ENABLE_SERVER_FUNCTIONS && functionsClient) {
+        if (!navigator.onLine) {
+          offlineQueue.push({ orgId: scannedOrgId, punchId, payload });
+          saveQueue();
+          errBox.textContent = "Offline: punch queued and will verify when connection returns.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        try {
+          const fn = httpsCallable(functionsClient, "submitAttendancePunch");
+          const res = await fn(payload);
+          serverPersonalSummary = res.data?.summary || null;
+          unlockedEmployee = emp;
+          document.getElementById("mobileFormArea").classList.add("hidden");
+          document.getElementById("punchConfirmCard").classList.remove("hidden");
+          document.getElementById("confirmHeading").textContent = type === "IN" ? "Checked In!" : "Checked Out!";
+          document.getElementById("confirmDetails").textContent = `${emp.id} verified by server.`;
+          renderMyAttendance();
+          return;
+        } catch (err) {
+          errBox.textContent = err.message || "Server rejected punch.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+      }
 
       if (state.settings.deviceLock) {
         if (emp.deviceId && emp.deviceId !== deviceId) {
@@ -901,46 +1333,44 @@
           return;
         }
         emp.deviceId = deviceId;
-        if (db) {
-          try {
-            await setDoc(doc(db, "organizations", scannedOrgId, "employees", emp.id), emp, { merge: true });
-          } catch (err) {
-            console.error("Device lock sync failed:", err);
-          }
+        if (db && navigator.onLine && isStaffAuthenticated()) {
+          try { await setDoc(doc(db, "organizations", scannedOrgId, "employees", emp.id), emp, { merge: true }); } catch {}
         }
         saveLocal();
       }
 
       const record = {
-        empId: emp.id,
-        empName: emp.name,
-        type,
-        timestamp: Date.now(),
-        deviceId,
-        token: verifiedTokenValue,
-        deleted: false,
-        hasSelfie: Boolean(selfieDataUrl)
+        empId: emp.id, empName: emp.name, type, timestamp: Date.now(),
+        deviceId, token: verifiedTokenValue, deleted: false, hasSelfie: Boolean(selfieDataUrl)
       };
+      const auditEntry = { timestamp: Date.now(), event: type === "IN" ? "CHECK_IN" : "CHECK_OUT", empLabel: `${emp.name} (${emp.id})`, details: `Verified via ${deviceId}` };
 
-      if (db) {
+      if (db && navigator.onLine && isStaffAuthenticated()) {
         try {
-          await addDoc(collection(db, "organizations", scannedOrgId, "attendance"), record);
+          await setDoc(doc(db, "organizations", scannedOrgId, "attendance", punchId), record);
+          await addDoc(collection(db, "organizations", scannedOrgId, "audit"), auditEntry);
         } catch {
-          errBox.textContent = "Failed to save attendance to cloud.";
-          errBox.classList.remove("hidden");
-          return;
+          offlineQueue.push({ orgId: scannedOrgId, punchId, record, audit: auditEntry, payload });
+          saveQueue();
+          state.attendance.unshift({ id: punchId, ...record, queued: true });
+          saveLocal();
         }
       } else {
-        state.attendance.unshift({ id: "PUN-" + Date.now(), ...record });
+        if (db) {
+          offlineQueue.push({ orgId: scannedOrgId, punchId, record, audit: auditEntry, payload });
+          saveQueue();
+        }
+        state.attendance.unshift({ id: punchId, ...record, queued: Boolean(db) });
+        saveLocal();
+        state.audit.unshift({ id: "AUD-" + Date.now(), ...auditEntry });
         saveLocal();
       }
 
       unlockedEmployee = emp;
-      await addAudit(type === "IN" ? "CHECK_IN" : "CHECK_OUT", `${emp.name} (${emp.id})`, `Verified via ${deviceId}`, scannedOrgId);
       document.getElementById("mobileFormArea").classList.add("hidden");
       document.getElementById("punchConfirmCard").classList.remove("hidden");
       document.getElementById("confirmHeading").textContent = type === "IN" ? "Checked In!" : "Checked Out!";
-      document.getElementById("confirmDetails").textContent = `${emp.name} (${emp.id}) recorded at ${new Date(record.timestamp).toLocaleTimeString("en-IN")}`;
+      document.getElementById("confirmDetails").textContent = `${emp.name} (${emp.id}) recorded at ${new Date(record.timestamp).toLocaleTimeString("en-IN")}${offlineQueue.length ? " (Queued for sync)" : ""}`;
       renderAll({ syncInputs: false });
     }
 
@@ -954,16 +1384,13 @@
     document.getElementById("checkInBtn").addEventListener("click", () => submitPunch("IN"));
     document.getElementById("checkOutBtn").addEventListener("click", () => submitPunch("OUT"));
     document.getElementById("rotateNowBtn").addEventListener("click", rotateQrToken);
-    document.getElementById("simulateScanBtn").addEventListener("click", async () => {
-      const url = `${getCleanBaseUrl()}?m=scan&o=${encodeURIComponent(state.settings.orgId)}&t=${encodeURIComponent(state.activeToken || "")}`;
+    document.getElementById("syncQueueBtn").addEventListener("click", flushOfflineQueue);
+    document.getElementById("simulateScanBtn").addEventListener("click", () => {
+      const url = state.signedQrUrl || `${getCleanBaseUrl()}?m=scan&o=${encodeURIComponent(state.settings.orgId)}&t=${encodeURIComponent(state.activeToken || "")}`;
       window.open(url, "_blank");
     });
-    document.getElementById("fullscreenBtn").addEventListener("click", () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-      else document.exitFullscreen();
-    });
 
-    // Admin actions
+    // Attendance Recycle Bin actions
     window.softDeleteRecord = async (id) => {
       const reason = prompt("Reason for moving this record to Recycle Bin:");
       if (!reason) return;
@@ -971,7 +1398,7 @@
       if (!rec) return;
       const patch = { deleted: true, deleteReason: reason, deletedAt: Date.now() };
       Object.assign(rec, patch);
-      if (db) await updateDoc(doc(db, "organizations", state.settings.orgId, "attendance", id), patch);
+      if (db && isStaffAuthenticated()) await updateDoc(doc(db, "organizations", state.settings.orgId, "attendance", id), patch);
       else saveLocal();
       await addAudit("SOFT_DELETE", `${rec.empName} (${rec.empId})`, `Reason: ${reason}`, state.settings.orgId);
       renderAll({ syncInputs: false });
@@ -980,14 +1407,14 @@
       const rec = state.attendance.find(r => r.id === id);
       if (!rec) return;
       rec.deleted = false;
-      if (db) await updateDoc(doc(db, "organizations", state.settings.orgId, "attendance", id), { deleted: false });
+      if (db && isStaffAuthenticated()) await updateDoc(doc(db, "organizations", state.settings.orgId, "attendance", id), { deleted: false });
       else saveLocal();
       await addAudit("RESTORE", `${rec.empName} (${rec.empId})`, "Restored from Recycle Bin", state.settings.orgId);
       renderAll({ syncInputs: false });
     };
     window.purgeRecord = async (id) => {
       if (!confirm("Permanently purge this record?")) return;
-      if (db) await deleteDoc(doc(db, "organizations", state.settings.orgId, "attendance", id));
+      if (db && isStaffAuthenticated()) await deleteDoc(doc(db, "organizations", state.settings.orgId, "attendance", id));
       else {
         state.attendance = state.attendance.filter(r => r.id !== id);
         saveLocal();
@@ -995,27 +1422,91 @@
       renderAll({ syncInputs: false });
     };
 
+    // Employee CRUD + Soft Offboarding
     document.getElementById("addEmpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const emp = {
         id: document.getElementById("newEmpId").value.trim().toUpperCase(),
         name: document.getElementById("newEmpName").value.trim(),
         pin: document.getElementById("newEmpPin").value.trim(),
-        deviceId: null
+        deviceId: null,
+        status: "active"
       };
       const idx = state.employees.findIndex(x => x.id === emp.id);
       if (idx >= 0) state.employees[idx] = emp;
       else state.employees.push(emp);
-      if (db) await setDoc(doc(db, "organizations", state.settings.orgId, "employees", emp.id), emp, { merge: true });
+      if (db && isStaffAuthenticated()) await setDoc(doc(db, "organizations", state.settings.orgId, "employees", emp.id), emp, { merge: true });
       saveLocal();
+      await addAudit("EMP_ADDED", `${emp.name} (${emp.id})`, "Added to directory", state.settings.orgId);
       e.target.reset();
       renderAll({ syncInputs: false });
     });
+
+    window.openEditEmpModal = (id) => {
+      const emp = state.employees.find(e => e.id === id);
+      if (!emp) return;
+      document.getElementById("editEmpOriginalId").value = emp.id;
+      document.getElementById("editEmpId").value = emp.id;
+      document.getElementById("editEmpName").value = emp.name;
+      document.getElementById("editEmpPin").value = emp.pin;
+      document.getElementById("editEmpStatus").value = emp.status || "active";
+      document.getElementById("editEmpClearDevice").checked = false;
+      document.getElementById("editEmpModal").classList.remove("hidden");
+    };
+    window.closeEditEmpModal = () => document.getElementById("editEmpModal").classList.add("hidden");
+
+    document.getElementById("editEmpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldId = document.getElementById("editEmpOriginalId").value;
+      const newId = document.getElementById("editEmpId").value.trim().toUpperCase();
+      const name = document.getElementById("editEmpName").value.trim();
+      const pin = document.getElementById("editEmpPin").value.trim();
+      const status = document.getElementById("editEmpStatus").value;
+      const clearDevice = document.getElementById("editEmpClearDevice").checked;
+      const existing = state.employees.find(x => x.id === oldId);
+      if (!existing) return;
+      if (newId !== oldId && state.employees.some(x => x.id === newId)) {
+        alert("Another employee already uses that ID.");
+        return;
+      }
+      const updated = { id: newId, name, pin, status, deviceId: clearDevice ? null : (existing.deviceId || null) };
+      state.employees = state.employees.map(x => (x.id === oldId ? updated : x));
+      if (db && isStaffAuthenticated()) {
+        await setDoc(doc(db, "organizations", state.settings.orgId, "employees", newId), updated);
+        if (newId !== oldId) await deleteDoc(doc(db, "organizations", state.settings.orgId, "employees", oldId));
+      }
+      saveLocal();
+      await addAudit("EMP_UPDATED", `${name} (${newId})`, `Status: ${status}`, state.settings.orgId);
+      closeEditEmpModal();
+      renderAll({ syncInputs: false });
+    });
+
+    window.toggleOffboardEmployee = async (id) => {
+      const emp = state.employees.find(e => e.id === id);
+      if (!emp) return;
+      emp.status = emp.status === "offboarded" ? "active" : "offboarded";
+      if (db && isStaffAuthenticated()) await setDoc(doc(db, "organizations", state.settings.orgId, "employees", id), emp, { merge: true });
+      saveLocal();
+      await addAudit(emp.status === "offboarded" ? "EMP_OFFBOARDED" : "EMP_REACTIVATED", `${emp.name} (${emp.id})`, `Status set to ${emp.status}`, state.settings.orgId);
+      renderAll({ syncInputs: false });
+    };
+
+    window.deleteEmployee = async (id) => {
+      const emp = state.employees.find(e => e.id === id);
+      if (!emp) return;
+      if (!confirm(`Permanently delete ${emp.name} (${emp.id})? Historical attendance records will remain.`)) return;
+      state.employees = state.employees.filter(e => e.id !== id);
+      if (db && isStaffAuthenticated()) await deleteDoc(doc(db, "organizations", state.settings.orgId, "employees", id));
+      saveLocal();
+      await addAudit("EMP_DELETED", `${emp.name} (${emp.id})`, "Deleted from employee directory", state.settings.orgId);
+      renderAll({ syncInputs: false });
+    };
+
     window.resetEmpDevice = async (id) => {
       const emp = state.employees.find(e => e.id === id);
       if (!emp) return;
       emp.deviceId = null;
-      if (db) await setDoc(doc(db, "organizations", state.settings.orgId, "employees", emp.id), emp, { merge: true });
+      if (db && isStaffAuthenticated()) await setDoc(doc(db, "organizations", state.settings.orgId, "employees", emp.id), emp, { merge: true });
       saveLocal();
       await addAudit("DEVICE_RESET", `${emp.name} (${emp.id})`, "Admin cleared device lock", state.settings.orgId);
       renderAll({ syncInputs: false });
@@ -1087,13 +1578,42 @@
       return 0;
     }
 
+    function getTodayRosterSplit() {
+      const todayStr = new Date().toDateString();
+      const activeEmployees = state.employees.filter(e => e.status !== "offboarded");
+      const todayPunches = state.attendance
+        .filter(r => !r.deleted && new Date(r.timestamp).toDateString() === todayStr)
+        .sort((a, b) => Number(a.timestamp) - Number(b.timestamp));
+
+      const byEmp = new Map();
+      for (const r of todayPunches) {
+        const key = String(r.empId || "").toUpperCase();
+        const entry = byEmp.get(key) || { firstInTs: null, latestType: null, latestTs: 0 };
+        if (r.type === "IN" && entry.firstInTs === null) entry.firstInTs = Number(r.timestamp);
+        if (Number(r.timestamp) >= entry.latestTs) {
+          entry.latestTs = Number(r.timestamp);
+          entry.latestType = r.type;
+        }
+        byEmp.set(key, entry);
+      }
+
+      const checkedIn = [];
+      const notCheckedIn = [];
+      for (const emp of activeEmployees) {
+        const info = byEmp.get(emp.id.toUpperCase());
+        if (info && info.firstInTs !== null) checkedIn.push({ emp, ...info });
+        else notCheckedIn.push(emp);
+      }
+      checkedIn.sort((a, b) => a.firstInTs - b.firstInTs);
+      return { checkedIn, notCheckedIn, activeCount: activeEmployees.length };
+    }
+
     function renderKPIs() {
       if (isScanMode) return;
-      const todayStr = new Date().toDateString();
-      const active = state.attendance.filter(r => !r.deleted);
-      document.getElementById("kpiPresent").textContent = active.filter(r => new Date(r.timestamp).toDateString() === todayStr && r.type === "IN").length;
-      document.getElementById("kpiOut").textContent = active.filter(r => new Date(r.timestamp).toDateString() === todayStr && r.type === "OUT").length;
-      document.getElementById("kpiTotalEmp").textContent = state.employees.length;
+      const { checkedIn, notCheckedIn, activeCount } = getTodayRosterSplit();
+      document.getElementById("kpiPresent").textContent = checkedIn.length;
+      document.getElementById("kpiNotCheckedIn").textContent = notCheckedIn.length;
+      document.getElementById("kpiTotalEmp").textContent = activeCount;
       document.getElementById("kpiAlerts").textContent = state.audit.filter(a => a.event === "DEVICE_MISMATCH").length;
     }
 
@@ -1112,9 +1632,12 @@
     function renderAll({ syncInputs = false } = {}) {
       document.getElementById("headerOrgTitle").textContent = state.settings.orgName;
       document.getElementById("mobileOrgTitle").textContent = state.settings.orgName;
+      document.getElementById("displayOrgName").textContent = state.settings.orgName;
       document.getElementById("currentDeviceIdText").textContent = deviceId;
-
+      saveQueue();
+      renderAuthBadge();
       renderMyAttendance();
+
       if (isScanMode) {
         lucide.createIcons();
         return;
@@ -1128,14 +1651,44 @@
         document.getElementById("cfgDeviceLock").checked = Boolean(state.settings.deviceLock);
       }
 
-      document.getElementById("empTableBody").innerHTML = state.employees.map(e => `
+      const showOffboarded = document.getElementById("showOffboardedToggle").checked;
+      const visibleEmployees = showOffboarded ? state.employees : state.employees.filter(e => e.status !== "offboarded");
+      document.getElementById("empTableBody").innerHTML = visibleEmployees.map(e => {
+        const isOff = e.status === "offboarded";
+        return `
+          <tr class="${isOff ? "bg-slate-50 text-slate-400" : ""}">
+            <td class="px-2 py-2 font-mono font-bold">${escapeHtml(e.id)}</td>
+            <td class="px-2 py-2">${escapeHtml(e.name)}</td>
+            <td class="px-2 py-2 font-mono">${escapeHtml(ENABLE_SERVER_FUNCTIONS ? "••••" : e.pin)}</td>
+            <td class="px-2 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOff ? "bg-slate-200 text-slate-600" : "bg-emerald-100 text-emerald-700"}">${isOff ? "OFFBOARDED" : "ACTIVE"}</span></td>
+            <td class="px-2 py-2 font-mono text-[10px]">${escapeHtml(e.deviceId || "Unlocked")}</td>
+            <td class="px-2 py-2 whitespace-nowrap space-x-2">
+              <button onclick="openEditEmpModal('${escapeHtml(e.id)}')" class="text-emerald-700 hover:underline">Edit</button>
+              <button onclick="toggleOffboardEmployee('${escapeHtml(e.id)}')" class="text-amber-700 hover:underline">${isOff ? "Reactivate" : "Offboard"}</button>
+              <button onclick="resetEmpDevice('${escapeHtml(e.id)}')" class="text-sky-600 hover:underline">Reset Lock</button>
+              <button onclick="deleteEmployee('${escapeHtml(e.id)}')" class="text-rose-600 hover:underline">Delete</button>
+            </td>
+          </tr>`;
+      }).join("") || `<tr><td colspan="6" class="px-3 py-6 text-center text-slate-400">No employees found.</td></tr>`;
+
+      const { checkedIn, notCheckedIn } = getTodayRosterSplit();
+      document.getElementById("checkedInCountBadge").textContent = checkedIn.length;
+      document.getElementById("notCheckedInCountBadge").textContent = notCheckedIn.length;
+
+      document.getElementById("checkedInListBody").innerHTML = checkedIn.map((item, idx) => `
         <tr>
-          <td class="px-2 py-2 font-mono font-bold">${escapeHtml(e.id)}</td>
-          <td class="px-2 py-2">${escapeHtml(e.name)}</td>
-          <td class="px-2 py-2 font-mono">${escapeHtml(e.pin)}</td>
-          <td class="px-2 py-2 font-mono text-[10px]">${escapeHtml(e.deviceId || "Unlocked")}</td>
-          <td class="px-2 py-2"><button onclick="resetEmpDevice('${escapeHtml(e.id)}')" class="text-sky-600 hover:underline">Reset Lock</button></td>
-        </tr>`).join("");
+          <td class="px-2.5 py-2 font-mono text-slate-400">${idx + 1}</td>
+          <td class="px-2.5 py-2 font-medium">${escapeHtml(item.emp.name)} <span class="text-slate-400 font-mono">(${escapeHtml(item.emp.id)})</span></td>
+          <td class="px-2.5 py-2 font-mono text-emerald-700 font-semibold">${escapeHtml(new Date(item.firstInTs).toLocaleTimeString("en-IN", { hour12: true }))}</td>
+          <td class="px-2.5 py-2"><span class="px-2 py-0.5 rounded-full font-bold ${item.latestType === "IN" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${escapeHtml(item.latestType)}</span></td>
+        </tr>`).join("") || `<tr><td colspan="4" class="px-2.5 py-5 text-center text-slate-400">No employees checked in yet today.</td></tr>`;
+
+      document.getElementById("notCheckedInListBody").innerHTML = notCheckedIn.map(emp => `
+        <tr>
+          <td class="px-2.5 py-2 font-mono font-bold text-slate-700">${escapeHtml(emp.id)}</td>
+          <td class="px-2.5 py-2 font-medium">${escapeHtml(emp.name)}</td>
+          <td class="px-2.5 py-2 font-mono text-[10px] text-slate-500">${escapeHtml(emp.deviceId || "Unlocked")}</td>
+        </tr>`).join("") || `<tr><td colspan="3" class="px-2.5 py-5 text-center text-emerald-700 font-medium">Everyone active has checked in today.</td></tr>`;
 
       const active = state.attendance.filter(r => !r.deleted);
       const deleted = state.attendance.filter(r => r.deleted);
@@ -1152,7 +1705,7 @@
           <td class="px-3 py-2 font-medium">${escapeHtml(r.empName)} <span class="text-xs text-slate-400">(${escapeHtml(r.empId)})</span></td>
           <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${r.type === "IN" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${escapeHtml(r.type)}</span></td>
           <td class="px-3 py-2 font-mono text-xs">${escapeHtml(new Date(r.timestamp).toLocaleTimeString("en-IN"))}</td>
-          <td class="px-3 py-2 text-xs text-emerald-600 font-semibold">Verified</td>
+          <td class="px-3 py-2 text-xs font-semibold ${r.queued ? "text-amber-600" : "text-emerald-600"}">${r.queued ? "Queued" : "Verified"}</td>
           <td class="px-3 py-2 no-print"><button onclick="softDeleteRecord('${escapeHtml(r.id)}')" class="text-rose-600 hover:underline text-xs">Delete</button></td>
         </tr>`).join("") || `<tr><td colspan="6" class="px-3 py-6 text-center text-slate-400">No attendance records found.</td></tr>`;
 
@@ -1186,10 +1739,33 @@
 
     document.getElementById("dashSearch").addEventListener("input", () => renderAll({ syncInputs: false }));
     document.getElementById("dashFilterRange").addEventListener("change", () => renderAll({ syncInputs: false }));
+    document.getElementById("showOffboardedToggle").addEventListener("change", () => renderAll({ syncInputs: false }));
 
     // Boot
-    bindFirestoreListeners(scannedOrgId);
     renderAll({ syncInputs: true });
+
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        userClaims = {};
+        if (user) {
+          try {
+            const tokenResult = await user.getIdTokenResult();
+            userClaims = tokenResult.claims || {};
+          } catch {}
+          bindFirestoreListeners(state.settings.orgId);
+          flushOfflineQueue();
+        } else {
+          clearFirestoreListeners();
+          if (isScanMode && ENABLE_SERVER_FUNCTIONS) {
+            try { await signInAnonymously(auth); } catch {}
+          }
+        }
+        renderAuthBadge();
+      });
+    } else {
+      bindFirestoreListeners(scannedOrgId);
+    }
 
     if (isScanMode) {
       document.getElementById("tab-mobile").classList.remove("hidden");
